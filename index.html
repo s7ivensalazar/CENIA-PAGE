@@ -1,0 +1,6421 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>REBORNTECH | Centro Nacional de Inteligencia Artificial</title>
+
+    <meta
+        name="description"
+        content="Centro Nacional de Inteligencia Artificial — REBORNTECH"
+    >
+
+    <!-- =========================================================
+         FUENTES
+    ========================================================== -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+
+    <!-- =========================================================
+         LIBRERÍAS
+    ========================================================== -->
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
+
+
+    <!-- =========================================================
+         CSS
+    ========================================================== -->
+
+    <style>
+
+        /* =====================================================
+           01. VARIABLES
+        ====================================================== */
+
+        :root {
+
+            --bg-primary: #050607;
+            --bg-secondary: #080a0b;
+            --bg-card: #0d1011;
+            --bg-card-hover: #111516;
+
+            --text-primary: #f5f3ef;
+            --text-secondary: rgba(245, 243, 239, 0.68);
+            --text-muted: rgba(245, 243, 239, 0.42);
+
+            --purple: #8b5cf6;
+            --purple-light: #b48cff;
+            --purple-dark: #5425b5;
+
+            --gold: #8b5cf6;
+            --gold-light: #c7b3ff;
+
+            --border: rgba(255,255,255,0.08);
+            --border-hover: rgba(255,255,255,0.16);
+
+            --container: 1240px;
+
+            --radius-small: 14px;
+            --radius-medium: 22px;
+            --radius-large: 32px;
+
+            --nav-height: 84px;
+
+            --z-background: 0;
+            --z-content: 10;
+            --z-navbar: 100;
+            --z-floating: 200;
+            --z-overlay: 500;
+
+        }
+
+
+        /* =====================================================
+           02. RESET
+        ====================================================== */
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+
+        html {
+            margin: 0;
+            padding: 0;
+
+            background: var(--bg-primary);
+
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+
+            min-height: 100vh;
+
+            overflow-x: hidden;
+
+            background:
+                radial-gradient(
+                    circle at 50% -10%,
+                    rgba(139, 92, 246, 0.12),
+                    transparent 35%
+                ),
+                var(--bg-primary);
+
+            color: var(--text-primary);
+
+            font-family: "Inter", sans-serif;
+
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button,
+        input,
+        textarea {
+            font: inherit;
+        }
+
+        button {
+            border: 0;
+            cursor: pointer;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        ::selection {
+            color: white;
+            background: hwb(258 3% 32%);
+        }
+
+
+        /* =====================================================
+           03. UTILIDADES
+        ====================================================== */
+
+        .container {
+            width: min(
+                calc(100% - 48px),
+                var(--container)
+            );
+
+            margin-inline: auto;
+        }
+
+        .section {
+            position: relative;
+
+            width: 100%;
+
+            padding:
+                140px 0;
+
+            isolation: isolate;
+        }
+
+        .section-header {
+            width: min(
+                780px,
+                100%
+            );
+
+            margin:
+                0 auto 70px;
+
+            text-align: center;
+        }
+
+        .section-badge {
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 9px;
+
+            padding:
+                9px 15px;
+
+            margin-bottom: 24px;
+
+            border:
+                1px solid
+                rgba(167,139,250,0.18);
+
+            border-radius: 100px;
+
+            background:
+                rgba(167,139,250,0.035);
+
+            color:
+                var(--gold-light);
+
+            font-size: 10px;
+
+            font-weight: 700;
+
+            letter-spacing: 0.2em;
+
+            text-transform: uppercase;
+        }
+
+        .section-badge::before {
+            content: "";
+
+            width: 6px;
+            height: 6px;
+
+            border-radius: 50%;
+
+            background: var(--gold);
+
+            box-shadow:
+                0 0 12px
+                rgba(167,139,250,0.7);
+        }
+
+        .section-title {
+            margin: 0;
+
+            color: #fff;
+
+            text-shadow:
+                0 0 10px rgba(139,92,246,0.85),
+                0 0 30px rgba(139,92,246,0.45),
+                0 0 64px rgba(139,92,246,0.22);
+
+            font-size:
+                clamp(42px, 6vw, 78px);
+
+            line-height: 0.98;
+
+            letter-spacing: -0.055em;
+
+            font-weight: 700;
+        }
+
+        .section-description {
+            max-width: 680px;
+
+            margin:
+                28px auto 0;
+
+            color: var(--text-secondary);
+
+            font-size: 16px;
+
+            line-height: 1.8;
+
+            font-weight: 400;
+        }
+
+
+        /* =====================================================
+           04. BACKGROUND THREE.JS
+        ====================================================== */
+
+        #three-background {
+            position: fixed;
+
+            inset: 0;
+
+            width: 100%;
+            height: 100%;
+
+            z-index: var(--z-background);
+
+            pointer-events: none;
+        }
+
+        #three-background canvas {
+            display: block;
+
+            width: 100%;
+            height: 100%;
+        }
+
+        .background-gradient {
+            position: fixed;
+
+            inset: 0;
+
+            z-index: 1;
+
+            pointer-events: none;
+
+            background:
+                radial-gradient(
+                    circle at 50% 15%,
+                    transparent 10%,
+                    rgba(5,6,7,0.25) 55%,
+                    rgba(5,6,7,0.88) 100%
+                );
+        }
+
+        .noise {
+            position: fixed;
+
+            inset: 0;
+
+            z-index: 50;
+
+            pointer-events: none;
+
+            opacity: 0.025;
+
+            background-image:
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+        }
+
+
+        /* =====================================================
+           05. NAVBAR
+        ====================================================== */
+
+        .navbar {
+            position: fixed;
+
+            top: 0;
+            left: 0;
+
+            width: 100%;
+
+            height: var(--nav-height);
+
+            z-index: var(--z-navbar);
+
+            border-bottom:
+                1px solid
+                rgba(255,255,255,0.055);
+
+            background:
+                rgba(5,6,7,0.62);
+
+            backdrop-filter:
+                blur(22px);
+
+            -webkit-backdrop-filter:
+                blur(22px);
+
+            transition:
+                background 0.4s ease,
+                border-color 0.4s ease;
+        }
+
+        .navbar.is-scrolled {
+            background:
+                rgba(4,5,6,0.86);
+
+            border-color:
+                rgba(139,92,246,0.14);
+        }
+
+        .navbar-inner {
+            width: min(
+                calc(100% - 48px),
+                1320px
+            );
+
+            height: 100%;
+
+            margin-inline: auto;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            gap: 30px;
+        }
+
+
+        /* LOGO */
+
+        .brand {
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+
+            flex-shrink: 0;
+        }
+
+        .brand-logo {
+           width: 48px;
+    height: 48px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+
+    background: transparent;
+}
+
+.brand-logo img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+}
+
+   
+
+  
+
+        .brand-info {
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 4px;
+        }
+
+        .brand-name {
+            font-size: 15px;
+
+            font-weight: 800;
+
+            letter-spacing: -0.02em;
+
+            text-shadow:
+                0 0 12px
+                rgba(139,92,246,0.45);
+        }
+
+        .brand-subtitle {
+            color: var(--text-muted);
+
+            font-size: 7px;
+
+            letter-spacing: 0.12em;
+
+            text-transform: uppercase;
+        }
+
+
+        /* NAV LINKS */
+
+        .nav-links {
+            display: flex;
+
+            align-items: center;
+
+            gap: 31px;
+
+            list-style: none;
+
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-link {
+            position: relative;
+
+            padding:
+                8px 0;
+
+            color:
+                var(--text-secondary);
+
+            font-size: 12px;
+
+            font-weight: 500;
+
+            transition:
+                color 0.25s ease;
+        }
+
+        .nav-link::after {
+            content: "";
+
+            position: absolute;
+
+            left: 0;
+            bottom: 0;
+
+            width: 0;
+            height: 1px;
+
+            background:
+                var(--purple-light);
+
+            box-shadow:
+                0 0 10px
+                rgba(139,92,246,0.7);
+
+            transition:
+                width 0.3s ease;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: white;
+        }
+
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+
+
+        /* NAV CTA */
+
+        .nav-cta {
+            display: inline-flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            padding:
+                13px 21px;
+
+            border-radius: 100px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    var(--gold-light),
+                    var(--gold)
+                );
+
+            color: #17120b;
+
+            font-size: 11px;
+
+            font-weight: 800;
+
+            white-space: nowrap;
+
+            box-shadow:
+                0 0 28px
+                rgba(167,139,250,0.12);
+
+            transition:
+                transform 0.25s ease,
+                box-shadow 0.25s ease;
+        }
+
+        .nav-cta:hover {
+            transform: translateY(-2px);
+
+            box-shadow:
+                0 0 35px
+                rgba(167,139,250,0.25);
+        }
+
+
+        /* MOBILE BUTTON */
+
+        .menu-toggle {
+            display: none;
+
+            width: 42px;
+            height: 42px;
+
+            align-items: center;
+            justify-content: center;
+
+            border:
+                1px solid
+                var(--border);
+
+            border-radius: 10px;
+
+            background:
+                rgba(255,255,255,0.04);
+
+            color: white;
+        }
+
+        .menu-toggle span,
+        .menu-toggle span::before,
+        .menu-toggle span::after {
+            display: block;
+
+            width: 17px;
+            height: 1px;
+
+            background: white;
+
+            transition:
+                transform 0.3s ease;
+        }
+
+        .menu-toggle span {
+            position: relative;
+        }
+
+        .menu-toggle span::before,
+        .menu-toggle span::after {
+            content: "";
+
+            position: absolute;
+
+            left: 0;
+        }
+
+        .menu-toggle span::before {
+            top: -6px;
+        }
+
+        .menu-toggle span::after {
+            top: 6px;
+        }
+
+
+        /* =====================================================
+           06. MAIN
+        ====================================================== */
+
+        main {
+            position: relative;
+
+            z-index: var(--z-content);
+        }
+
+
+        /* =====================================================
+           07. HERO
+        ====================================================== */
+
+        .hero {
+            position: relative;
+
+            min-height: 100svh;
+
+            padding:
+                calc(var(--nav-height) + 80px)
+                0
+                90px;
+
+            display: flex;
+
+            align-items: flex-end;
+
+            justify-content: center;
+
+            overflow: hidden;
+        }
+
+        .hero-grid {
+            position: absolute;
+
+            inset: 0;
+
+            pointer-events: none;
+
+            opacity: 0.18;
+
+            background-image:
+                linear-gradient(
+                    rgba(255,255,255,0.035) 1px,
+                    transparent 1px
+                ),
+                linear-gradient(
+                    90deg,
+                    rgba(255,255,255,0.035) 1px,
+                    transparent 1px
+                );
+
+            background-size:
+                80px 80px;
+
+            mask-image:
+                radial-gradient(
+                    circle at center,
+                    black,
+                    transparent 75%
+                );
+        }
+
+        .hero-content {
+            position: relative;
+
+            width: min(
+                100%,
+                1050px
+            );
+
+            margin-inline: auto;
+
+            text-align: center;
+
+            z-index: 2;
+
+            will-change:
+                transform,
+                opacity;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 9px;
+
+            padding:
+                10px 15px;
+
+            margin-bottom: 28px;
+
+            border:
+                1px solid
+                rgba(139,92,246,0.25);
+
+            border-radius: 100px;
+
+            background:
+                rgba(139,92,246,0.045);
+
+            color:
+                var(--purple-light);
+
+            font-size: 10px;
+
+            font-weight: 700;
+
+            letter-spacing: 0.2em;
+        }
+
+        .hero-badge-dot {
+            width: 6px;
+            height: 6px;
+
+            border-radius: 50%;
+
+            background:
+                var(--purple-light);
+
+            box-shadow:
+                0 0 14px
+                var(--purple);
+        }
+
+        .hero-title {
+            margin: 0;
+
+            font-size:
+                clamp(58px, 10vw, 144px);
+
+            line-height: 0.86;
+
+            letter-spacing: -0.075em;
+
+            font-weight: 800;
+        }
+
+        .hero-title-line {
+            display: block;
+
+            overflow: hidden;
+        }
+.hero-title-word {
+            display: inline-block;
+
+            color: #fff;
+
+            text-shadow:
+                0 0 12px rgba(139,92,246,0.9),
+                0 0 32px rgba(139,92,246,0.55),
+                0 0 70px rgba(139,92,246,0.35);
+        }
+
+        .hero-gradient {
+            color: transparent;
+
+            background:
+                linear-gradient(
+                    120deg,
+                    #ffffff 0%,
+                    #dcd0ff 38%,
+                    #a78bfa 68%,
+                    #7c3aed 100%
+                );
+
+            -webkit-background-clip: text;
+
+            background-clip: text;
+
+            text-shadow: none;
+
+            filter:
+                drop-shadow(
+                    0 0 16px
+                    rgba(139,92,246,0.6)
+                )
+                drop-shadow(
+                    0 0 46px
+                    rgba(139,92,246,0.32)
+                );
+        }
+
+        .hero-description {
+            max-width: 650px;
+
+            margin:
+                38px auto 0;
+
+            color:
+                var(--text-secondary);
+
+            font-size: 15px;
+
+            line-height: 1.8;
+        }
+
+        .hero-actions {
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            gap: 13px;
+
+            margin-top: 36px;
+        }
+
+        .button {
+            display: inline-flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            gap: 12px;
+
+            min-height: 48px;
+
+            padding:
+                0 23px;
+
+            border-radius: 100px;
+
+            font-size: 11px;
+
+            font-weight: 700;
+
+            transition:
+                transform 0.3s ease,
+                box-shadow 0.3s ease,
+                background 0.3s ease;
+        }
+
+        .button-primary {
+            background:
+                linear-gradient(
+                    135deg,
+                    var(--gold-light),
+                    var(--gold)
+                );
+
+            color: #17120b;
+
+            box-shadow:
+                0 0 30px
+                rgba(167,139,250,0.12);
+        }
+
+        .button-secondary {
+            border:
+                1px solid
+                rgba(255,255,255,0.12);
+
+            background:
+                rgba(255,255,255,0.035);
+
+            color: white;
+        }
+
+        .button:hover {
+            transform:
+                translateY(-3px);
+        }
+
+        .button-primary:hover {
+            box-shadow:
+                0 0 38px
+                rgba(167,139,250,0.25);
+        }
+
+        .button-arrow {
+            font-size: 16px;
+
+            line-height: 1;
+        }
+
+
+        /* HERO STATUS */
+
+        .hero-status {
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            gap: 25px;
+
+            margin-top: 60px;
+
+            color:
+                var(--text-muted);
+
+            font-size: 9px;
+
+            letter-spacing: 0.14em;
+
+            text-transform: uppercase;
+        }
+
+        .hero-status-item {
+            display: flex;
+
+            align-items: center;
+
+            gap: 8px;
+        }
+
+        .hero-status-item::before {
+            content: "";
+
+            width: 5px;
+            height: 5px;
+
+            border-radius: 50%;
+
+            background:
+                var(--purple-light);
+        }
+
+        .hero-scroll {
+            position: absolute;
+
+            bottom: 30px;
+            left: 50%;
+
+            transform:
+                translateX(-50%);
+
+            display: flex;
+
+            flex-direction: column;
+
+            align-items: center;
+
+            gap: 9px;
+
+            color:
+                var(--text-muted);
+
+            font-size: 8px;
+
+            letter-spacing: 0.2em;
+        }
+
+        .hero-scroll-line {
+            width: 1px;
+
+            height: 38px;
+
+            background:
+                linear-gradient(
+                    to bottom,
+                    var(--purple-light),
+                    transparent
+                );
+        }
+
+
+        /* =====================================================
+           08. FEATURE STRIP
+        ====================================================== */
+
+        .feature-strip {
+            position: relative;
+
+            overflow: hidden;
+
+            border-top:
+                1px solid
+                var(--border);
+
+            border-bottom:
+                1px solid
+                var(--border);
+
+            background:
+                rgba(8,10,11,0.72);
+        }
+
+        .feature-track {
+            display: flex;
+
+            width: max-content;
+
+            animation:
+                marquee 30s linear infinite;
+        }
+
+        .feature-item {
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+
+            min-width: 240px;
+
+            padding:
+                25px 32px;
+
+            color:
+                var(--text-secondary);
+
+            font-size: 12px;
+
+            font-weight: 600;
+
+            letter-spacing: 0.03em;
+        }
+
+        .feature-icon {
+            width: 26px;
+            height: 26px;
+
+            display: grid;
+
+            place-items: center;
+
+            border:
+                1px solid
+                rgba(167,139,250,0.18);
+
+            border-radius: 8px;
+
+            color:
+                var(--gold);
+
+            font-size: 12px;
+        }
+
+        @keyframes marquee {
+
+            from {
+                transform: translateX(0);
+            }
+
+            to {
+                transform: translateX(-50%);
+            }
+
+        }
+
+
+        /* =====================================================
+           09. ACCOMPANIMENT
+        ====================================================== */
+
+        .accompaniment {
+            background:
+                linear-gradient(
+                    180deg,
+                    rgba(5,6,7,0),
+                    rgba(10,8,15,0.35)
+                );
+        }
+
+        .accompaniment-grid,
+        .services-grid,
+        .sectors-grid {
+            perspective: 1200px;
+        }
+
+        .accompaniment-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 24px;
+        }
+
+
+        /* =====================================================
+           10. CARDS
+        ====================================================== */
+
+        .card {
+            position: relative;
+
+            min-height: 330px;
+
+            padding: 34px;
+
+            overflow: hidden;
+
+            border:
+                1px solid
+                var(--border);
+
+            border-radius:
+                var(--radius-medium);
+
+            background:
+                linear-gradient(
+                    145deg,
+                    rgba(255,255,255,0.035),
+                    rgba(255,255,255,0.012)
+                );
+
+            transform-style: preserve-3d;
+
+            will-change: transform;
+
+            transform:
+                perspective(1000px)
+                rotateX(var(--rx, 0rad))
+                rotateY(var(--ry, 0rad))
+                translate3d(0, var(--fly, 0px), 0);
+
+            transition:
+                border-color 0.35s ease,
+                background 0.35s ease;
+        }
+
+        .card::before {
+            content: "";
+
+            position: absolute;
+
+            top: var(--mouse-y, 50%);
+            left: var(--mouse-x, 50%);
+
+            width: 300px;
+            height: 300px;
+
+            transform:
+                translate(-50%, -50%);
+
+            border-radius: 50%;
+
+            background:
+                radial-gradient(
+                    circle,
+                    rgba(139,92,246,0.13),
+                    transparent 70%
+                );
+
+            pointer-events: none;
+
+            opacity: 0;
+
+            transition:
+                opacity 0.3s ease;
+        }
+
+        .card::after,
+        .service-card::after,
+        .sector-card::after {
+            content: "";
+
+            position: absolute;
+
+            inset: 0;
+
+            border-radius: inherit;
+
+            z-index: 1;
+
+            pointer-events: none;
+
+            opacity: 0;
+
+            background:
+                radial-gradient(
+                    460px circle
+                    at var(--glare-x, 50%)
+                    var(--glare-y, 50%),
+                    rgba(214,196,255,0.10),
+                    transparent 62%
+                );
+
+            transition:
+                opacity 0.35s ease;
+        }
+
+        .card:hover {
+            border-color:
+                var(--border-hover);
+
+            background:
+                var(--bg-card-hover);
+        }
+
+        .card:hover::before,
+        .card:hover::after,
+        .service-card:hover::after,
+        .sector-card:hover::after {
+            opacity: 1;
+        }
+
+        .card-icon {
+            position: relative;
+
+            width: 54px;
+            height: 54px;
+
+            display: grid;
+
+            place-items: center;
+
+            margin-bottom: 32px;
+
+            border:
+                1px solid
+                rgba(167,139,250,0.22);
+
+            border-radius: 14px;
+
+            background:
+                rgba(167,139,250,0.06);
+
+            color:
+                var(--gold-light);
+
+            font-size: 21px;
+
+            transform:
+                translate3d(
+                    calc(var(--px, 0) * 12px),
+                    calc(var(--py, 0) * 9px),
+                    32px
+                );
+
+            will-change: transform;
+
+            z-index: 1;
+        }
+
+        .card-number {
+            position: absolute;
+
+            top: 30px;
+            right: 30px;
+
+            color:
+                rgba(255,255,255,0.12);
+
+            font-size: 11px;
+
+            font-weight: 700;
+
+            letter-spacing: 0.12em;
+        }
+
+        .card h3 {
+            position: relative;
+
+            margin:
+                0 0 14px;
+
+            font-size: 21px;
+
+            line-height: 1.2;
+
+            letter-spacing: -0.03em;
+
+            transform:
+                translate3d(
+                    calc(var(--px, 0) * 18px),
+                    calc(var(--py, 0) * 12px),
+                    42px
+                );
+
+            will-change: transform;
+        }
+
+        .card p {
+            position: relative;
+
+            margin: 0;
+
+            color:
+                var(--text-secondary);
+
+            font-size: 14px;
+
+            line-height: 1.8;
+
+            transform:
+                translate3d(
+                    calc(var(--px, 0) * 8px),
+                    calc(var(--py, 0) * 5px),
+                    24px
+                );
+
+            will-change: transform;
+        }
+
+        .card-link {
+            position: relative;
+
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 9px;
+
+            margin-top: 28px;
+
+            color:
+                var(--gold-light);
+
+            font-size: 12px;
+
+            font-weight: 700;
+
+            transform:
+                translate3d(
+                    calc(var(--px, 0) * 6px),
+                    calc(var(--py, 0) * 4px),
+                    30px
+                );
+
+            will-change: transform;
+
+            z-index: 2;
+        }
+
+        .card-link span {
+            transition:
+                transform 0.25s ease;
+        }
+
+        .card-link:hover span {
+            transform:
+                translateX(5px);
+        }
+
+
+        /* =====================================================
+           11. SERVICES
+        ====================================================== */
+
+        .services {
+            background:
+                rgba(4,5,6,0.35);
+        }
+
+        .services-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 22px;
+        }
+
+        .service-card {
+            min-height: 390px;
+
+            display: flex;
+
+            flex-direction: column;
+
+            justify-content: space-between;
+
+            padding: 32px;
+
+            border:
+                1px solid
+                var(--border);
+
+            border-radius:
+                var(--radius-medium);
+
+            background:
+                rgba(13,16,17,0.72);
+
+            transform-style: preserve-3d;
+
+            will-change: transform;
+
+            transform:
+                perspective(1000px)
+                rotateX(var(--rx, 0rad))
+                rotateY(var(--ry, 0rad))
+                translate3d(0, var(--fly, 0px), 0);
+
+            transition:
+                border-color 0.35s ease;
+        }
+
+        .service-card::before {
+            content: "";
+
+            position: absolute;
+
+            top: var(--mouse-y, 50%);
+            left: var(--mouse-x, 50%);
+
+            width: 300px;
+            height: 300px;
+
+            transform:
+                translate(-50%, -50%);
+
+            border-radius: 50%;
+
+            background:
+                radial-gradient(
+                    circle,
+                    rgba(139,92,246,0.12),
+                    transparent 70%
+                );
+
+            pointer-events: none;
+
+            opacity: 0;
+
+            transition:
+                opacity 0.3s ease;
+        }
+
+        .service-card:hover {
+            border-color:
+                rgb(61, 6, 187);
+        }
+
+        .service-card:hover::before {
+            opacity: 1;
+        }
+
+        .service-top {
+            display: flex;
+
+            align-items: flex-start;
+
+            justify-content: space-between;
+        }
+
+        .service-index {
+            color:
+                rgba(255,255,255,0.2);
+
+            font-size: 10px;
+
+            font-weight: 700;
+
+            letter-spacing: 0.12em;
+
+            transform:
+                translate3d(
+                    calc(var(--px, 0) * 8px),
+                    0,
+                    26px
+                );
+
+            will-change: transform;
+        }
+
+        .service-card h3 {
+            margin:
+                45px 0 17px;
+
+            font-size: 23px;
+
+            line-height: 1.18;
+
+            letter-spacing: -0.035em;
+
+            transform:
+                translate3d(
+                    calc(var(--px, 0) * 18px),
+                    calc(var(--py, 0) * 12px),
+                    44px
+                );
+
+            will-change: transform;
+        }
+
+        .service-card p {
+            margin: 0;
+
+            color:
+                var(--text-secondary);
+
+            font-size: 14px;
+
+            line-height: 1.8;
+
+            transform:
+                translate3d(
+                    calc(var(--px, 0) * 8px),
+                    calc(var(--py, 0) * 5px),
+                    24px
+                );
+
+            will-change: transform;
+        }
+
+        .service-footer {
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            margin-top: 30px;
+
+            transform:
+                translate3d(
+                    calc(var(--px, 0) * 6px),
+                    0,
+                    28px
+                );
+
+            will-change: transform;
+        }
+
+        .service-tag {
+            color:
+                var(--text-muted);
+
+            font-size: 9px;
+
+            letter-spacing: 0.13em;
+
+            text-transform: uppercase;
+        }
+
+        .service-arrow {
+            width: 42px;
+            height: 42px;
+
+            display: grid;
+
+            place-items: center;
+
+            border:
+                1px solid
+                rgba(255,255,255,0.12);
+
+            border-radius: 50%;
+
+            color:
+                var(--gold);
+
+            transition:
+                background 0.3s ease,
+                transform 0.3s ease,
+                border-color 0.3s ease;
+        }
+
+        .service-card:hover .service-arrow {
+            background:
+                var(--gold);
+
+            color:
+                #17120b;
+
+            transform:
+                rotate(-45deg);
+        }
+
+
+        /* =====================================================
+           12. SECTORS
+        ====================================================== */
+
+        .sectors-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(4, 1fr);
+
+            gap: 14px;
+        }
+
+        .sector-card {
+            position: relative;
+
+            min-height: 155px;
+
+            padding: 24px;
+
+            display: flex;
+
+            flex-direction: column;
+
+            justify-content: space-between;
+
+            border:
+                1px solid
+                var(--border);
+
+            border-radius:
+                var(--radius-small);
+
+            background:
+                rgba(13,16,17,0.65);
+
+            transform-style: preserve-3d;
+
+            will-change: transform;
+
+            transform:
+                perspective(1000px)
+                rotateX(var(--rx, 0rad))
+                rotateY(var(--ry, 0rad))
+                translate3d(0, var(--fly, 0px), 0);
+
+            transition:
+                background 0.3s ease,
+                border-color 0.3s ease;
+        }
+
+        .sector-card::before {
+            content: "";
+
+            position: absolute;
+
+            top: var(--mouse-y, 50%);
+            left: var(--mouse-x, 50%);
+
+            width: 220px;
+            height: 220px;
+
+            transform:
+                translate(-50%, -50%);
+
+            border-radius: 50%;
+
+            background:
+                radial-gradient(
+                    circle,
+                    rgba(139,92,246,0.13),
+                    transparent 70%
+                );
+
+            pointer-events: none;
+
+            opacity: 0;
+
+            transition:
+                opacity 0.3s ease;
+        }
+
+        .sector-card:hover {
+            background:
+                rgba(18,21,23,0.9);
+
+            border-color:
+                rgba(167,139,250,0.3);
+        }
+
+        .sector-card:hover::before {
+            opacity: 1;
+        }
+
+        .sector-icon {
+            width: 38px;
+            height: 38px;
+
+            display: grid;
+
+            place-items: center;
+
+            border:
+                1px solid
+                rgba(167,139,250,0.22);
+
+            border-radius: 10px;
+
+            color:
+                var(--gold-light);
+
+            background:
+                rgba(167,139,250,0.05);
+
+            transform:
+                translate3d(
+                    calc(var(--px, 0) * 12px),
+                    calc(var(--py, 0) * 8px),
+                    30px
+                );
+
+            will-change: transform;
+        }
+
+        .sector-name {
+            font-size: 14px;
+
+            font-weight: 700;
+
+            letter-spacing: -0.02em;
+
+            transform:
+                translate3d(
+                    calc(var(--px, 0) * 14px),
+                    calc(var(--py, 0) * 8px),
+                    40px
+                );
+
+            will-change: transform;
+        }
+
+        .sector-description {
+            margin-top: 4px;
+
+            color:
+                var(--text-muted);
+
+            font-size: 10px;
+
+            transform:
+                translate3d(
+                    calc(var(--px, 0) * 8px),
+                    calc(var(--py, 0) * 5px),
+                    22px
+                );
+
+            will-change: transform;
+        }
+
+
+        /* =====================================================
+           13. METHODOLOGY
+        ====================================================== */
+
+        .methodology {
+            overflow: hidden;
+        }
+
+        .methodology-layout {
+            display: grid;
+
+            grid-template-columns:
+                0.85fr 1.15fr;
+
+            gap: 90px;
+
+            align-items: center;
+        }
+
+        .methodology-copy h2 {
+            margin: 0;
+
+            font-size:
+                clamp(40px, 5vw, 68px);
+
+            line-height: 0.98;
+
+            letter-spacing: -0.055em;
+        }
+
+        .methodology-copy p {
+            max-width: 500px;
+
+            margin:
+                28px 0 0;
+
+            color:
+                var(--text-secondary);
+
+            line-height: 1.8;
+
+            font-size: 15px;
+        }
+
+        .process-list {
+            display: flex;
+
+            flex-direction: column;
+
+            border-top:
+                1px solid
+                var(--border);
+        }
+
+        .process-item {
+            display: grid;
+
+            grid-template-columns:
+                60px 1fr 30px;
+
+            gap: 22px;
+
+            align-items: center;
+
+            padding:
+                26px 0;
+
+            border-bottom:
+                1px solid
+                var(--border);
+        }
+
+        .process-number {
+            color:
+                var(--gold);
+
+            font-size: 11px;
+
+            font-weight: 800;
+
+            letter-spacing: 0.1em;
+        }
+
+        .process-content h3 {
+            margin: 0 0 7px;
+
+            font-size: 18px;
+        }
+
+        .process-content p {
+            margin: 0;
+
+            color:
+                var(--text-muted);
+
+            font-size: 13px;
+
+            line-height: 1.6;
+        }
+
+        .process-arrow {
+            color:
+                var(--text-muted);
+
+            font-size: 20px;
+
+            transition:
+                transform 0.3s ease,
+                color 0.3s ease;
+        }
+
+        .process-item:hover .process-arrow {
+            color:
+                var(--gold);
+
+            transform:
+                translateX(5px);
+        }
+
+
+        /* =====================================================
+           14. CTA
+        ====================================================== */
+
+        .cta-section {
+            padding:
+                120px 0 150px;
+        }
+
+        .cta-box {
+            position: relative;
+
+            overflow: hidden;
+
+            padding:
+                90px 50px;
+
+            text-align: center;
+
+            border:
+                1px solid
+                rgba(139,92,246,0.2);
+
+            border-radius:
+                var(--radius-large);
+
+            background:
+                radial-gradient(
+                    circle at 50% 0%,
+                    rgba(139,92,246,0.16),
+                    transparent 55%
+                ),
+                linear-gradient(
+                    135deg,
+                    rgba(255,255,255,0.045),
+                    rgba(255,255,255,0.012)
+                );
+        }
+
+        .cta-box::before {
+            content: "";
+
+            position: absolute;
+
+            width: 450px;
+            height: 450px;
+
+            top: -260px;
+            left: 50%;
+
+            transform:
+                translateX(-50%);
+
+            border-radius: 50%;
+
+            background:
+                rgba(139,92,246,0.12);
+
+            filter:
+                blur(90px);
+
+            pointer-events: none;
+        }
+
+        .cta-box h2 {
+            position: relative;
+
+            margin: 0;
+
+            font-size:
+                clamp(42px, 6vw, 78px);
+
+            line-height: 0.95;
+
+            letter-spacing: -0.06em;
+        }
+
+        .cta-box p {
+            position: relative;
+
+            max-width: 590px;
+
+            margin:
+                25px auto 0;
+
+            color:
+                var(--text-secondary);
+
+            line-height: 1.8;
+
+            font-size: 15px;
+        }
+
+        .cta-box .button {
+            position: relative;
+
+            margin-top: 34px;
+        }
+
+
+        /* =====================================================
+           15. CONTACTO
+        ====================================================== */
+
+        .contact-grid {
+            display: grid;
+
+            grid-template-columns:
+                0.8fr 1.2fr;
+
+            gap: 70px;
+
+            align-items: start;
+        }
+
+        .contact-copy h2 {
+            margin: 0;
+
+            font-size:
+                clamp(42px, 5vw, 65px);
+
+            line-height: 1;
+
+            letter-spacing: -0.055em;
+        }
+
+        .contact-copy p {
+            max-width: 470px;
+
+            margin-top: 24px;
+
+            color:
+                var(--text-secondary);
+
+            font-size: 14px;
+
+            line-height: 1.8;
+        }
+
+        .contact-info {
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 12px;
+
+            margin-top: 40px;
+        }
+
+        .contact-info-item {
+            color:
+                var(--text-secondary);
+
+            font-size: 12px;
+        }
+
+        .contact-form {
+            padding: 34px;
+
+            border:
+                1px solid
+                var(--border);
+
+            border-radius:
+                var(--radius-medium);
+
+            background:
+                rgba(13,16,17,0.72);
+        }
+
+        .form-row {
+            display: grid;
+
+            grid-template-columns:
+                1fr 1fr;
+
+            gap: 16px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+
+            margin-bottom: 8px;
+
+            color:
+                var(--text-muted);
+
+            font-size: 10px;
+
+            letter-spacing: 0.08em;
+
+            text-transform: uppercase;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+
+            border:
+                1px solid
+                var(--border);
+
+            border-radius: 11px;
+
+            outline: none;
+
+            background:
+                rgba(255,255,255,0.025);
+
+            color:
+                white;
+
+            padding:
+                14px 15px;
+
+            transition:
+                border-color 0.25s ease,
+                background 0.25s ease;
+        }
+
+        .form-group input {
+            height: 48px;
+        }
+
+        .form-group textarea {
+            min-height: 140px;
+
+            resize: vertical;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color:
+                rgba(139,92,246,0.5);
+
+            background:
+                rgba(139,92,246,0.025);
+        }
+
+        .form-submit {
+            width: 100%;
+
+            margin-top: 4px;
+        }
+
+
+        /* =====================================================
+           16. FOOTER
+        ====================================================== */
+
+        footer {
+            position: relative;
+
+            border-top:
+                1px solid
+                var(--border);
+
+            background:
+                rgba(3,4,5,0.8);
+        }
+
+        .footer-inner {
+            min-height: 160px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            gap: 30px;
+        }
+
+        .footer-brand {
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 7px;
+        }
+
+        .footer-brand strong {
+            font-size: 14px;
+        }
+
+        .footer-brand span {
+            color:
+                var(--text-muted);
+
+            font-size: 10px;
+        }
+
+        .footer-links {
+            display: flex;
+
+            align-items: center;
+
+            gap: 25px;
+        }
+
+        .footer-links a {
+            color:
+                var(--text-muted);
+
+            font-size: 10px;
+
+            transition:
+                color 0.25s ease;
+        }
+
+        .footer-links a:hover {
+            color:
+                white;
+        }
+
+        .copyright {
+            color:
+                rgba(255,255,255,0.22);
+
+            font-size: 9px;
+        }
+
+
+        /* =====================================================
+           17. FLOATING ASSISTANT
+        ====================================================== */
+
+        .floating-assistant {
+            position: fixed;
+
+            right: 25px;
+            bottom: 25px;
+
+            z-index: var(--z-floating);
+
+            width: 58px;
+            height: 58px;
+
+            display: grid;
+
+            place-items: center;
+
+            border:
+                1px solid
+                rgba(167,139,250,0.45);
+
+            border-radius: 50%;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    var(--gold-light),
+                    var(--gold)
+                );
+
+            color:
+                #17120b;
+
+            box-shadow:
+                0 0 35px
+                rgba(167,139,250,0.22);
+
+            transition:
+                transform 0.3s ease;
+        }
+
+        .floating-assistant:hover {
+            transform:
+                translateY(-5px)
+                scale(1.04);
+        }
+
+        .assistant-icon {
+            width: 22px;
+            height: 18px;
+
+            position: relative;
+
+            border:
+                2px solid
+                currentColor;
+
+            border-radius: 5px;
+        }
+
+        .assistant-icon::before,
+        .assistant-icon::after {
+            content: "";
+
+            position: absolute;
+
+            top: 6px;
+
+            width: 3px;
+            height: 3px;
+
+            border-radius: 50%;
+
+            background:
+                currentColor;
+        }
+
+        .assistant-icon::before {
+            left: 4px;
+        }
+
+        .assistant-icon::after {
+            right: 4px;
+        }
+
+        .assistant-antenna {
+            position: absolute;
+
+            top: -6px;
+            left: 50%;
+
+            width: 2px;
+            height: 5px;
+
+            transform:
+                translateX(-50%);
+
+            background:
+                currentColor;
+        }
+
+
+        /* =====================================================
+           17.5 CARD CURSOR EFFECTS (SORPRENDEME)
+        ====================================================== */
+
+        .card-spark {
+            position: absolute;
+
+            inset: 0;
+
+            border-radius: inherit;
+
+            padding: 1px;
+
+            background:
+                conic-gradient(
+                    from var(--beam-deg, 0deg),
+                    transparent 0deg,
+                    rgba(167,139,250,0.95) 38deg,
+                    rgba(167,139,250,0.18) 76deg,
+                    transparent 120deg
+                );
+
+            -webkit-mask:
+                linear-gradient(#fff 0 0) content-box,
+                linear-gradient(#fff 0 0);
+
+            -webkit-mask-composite:
+                xor;
+
+            mask:
+                linear-gradient(#fff 0 0) content-box,
+                linear-gradient(#fff 0 0);
+
+            mask-composite:
+                exclude;
+
+            opacity: 0;
+
+            transition:
+                opacity 0.45s ease;
+
+            pointer-events: none;
+
+            z-index: 3;
+        }
+
+        .card:hover .card-spark,
+        .service-card:hover .card-spark,
+        .sector-card:hover .card-spark {
+            opacity: 1;
+        }
+
+        .card:hover,
+        .service-card:hover,
+        .sector-card:hover {
+            box-shadow:
+                0 24px 50px -22px rgba(92,45,200,0.55),
+                0 0 22px -6px rgba(167,139,250,0.35);
+        }
+
+        .card:hover .card-icon,
+        .service-card:hover .card-icon,
+        .sector-card:hover .sector-icon {
+            border-color:
+                rgba(167,139,250,0.55);
+
+            box-shadow:
+                0 0 24px -2px rgba(139,92,246,0.45);
+        }
+
+
+        /* =====================================================
+           18. RESPONSIVE
+        ====================================================== */
+@media (max-width: 800px) {
+
+    .hero-content {
+
+        z-index: 4;
+
+    }
+
+}
+       
+        @media (max-width: 1050px) {
+
+            .nav-links {
+                gap: 18px;
+            }
+
+            .nav-cta {
+                padding-inline: 16px;
+            }
+
+            .accompaniment-grid,
+            .services-grid {
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+
+            .sectors-grid {
+                grid-template-columns:
+                    repeat(3, 1fr);
+            }
+
+            .methodology-layout {
+                grid-template-columns:
+                    1fr;
+
+                gap: 60px;
+            }
+
+            .contact-grid {
+                grid-template-columns:
+                    1fr;
+
+                gap: 50px;
+            }
+
+        }
+
+
+        @media (max-width: 800px) {
+
+            :root {
+                --nav-height: 72px;
+            }
+
+            .container {
+                width:
+                    min(
+                        calc(100% - 32px),
+                        var(--container)
+                    );
+            }
+
+            .navbar-inner {
+                width:
+                    calc(100% - 32px);
+            }
+
+            .nav-links,
+            .nav-cta {
+                display: none;
+            }
+
+            .menu-toggle {
+                display: flex;
+            }
+
+            .navbar.mobile-open .nav-links {
+                position: absolute;
+
+                top: var(--nav-height);
+
+                left: 16px;
+                right: 16px;
+
+                display: flex;
+
+                flex-direction: column;
+
+                align-items: stretch;
+
+                gap: 4px;
+
+                padding: 14px;
+
+                border:
+                    1px solid
+                    var(--border);
+
+                border-radius: 16px;
+
+                background:
+                    rgba(8,10,11,0.96);
+
+                backdrop-filter:
+                    blur(20px);
+            }
+
+            .navbar.mobile-open .nav-link {
+                display: block;
+
+                padding:
+                    14px;
+
+                border-radius: 9px;
+            }
+
+            .navbar.mobile-open .nav-link:hover {
+                background:
+                    rgba(255,255,255,0.04);
+            }
+
+            .hero {
+                min-height:
+                    850px;
+
+                padding:
+                    130px 0
+                    90px;
+            }
+
+            .hero-title {
+                font-size:
+                    clamp(
+                        50px,
+                        15vw,
+                        90px
+                    );
+            }
+
+            .hero-description {
+                max-width:
+                    90%;
+
+                font-size:
+                    13px;
+            }
+
+            .hero-status {
+                flex-wrap: wrap;
+
+                gap: 12px 18px;
+
+                max-width: 320px;
+
+                margin-inline: auto;
+            }
+
+            .hero-scroll {
+                display: none;
+            }
+
+            .section {
+                padding:
+                    100px 0;
+            }
+
+            .section-header {
+                margin-bottom:
+                    48px;
+            }
+
+            .section-title {
+                font-size:
+                    clamp(
+                        40px,
+                        11vw,
+                        58px
+                    );
+            }
+
+            .section-description {
+                font-size:
+                    14px;
+            }
+
+            .accompaniment-grid,
+            .services-grid,
+            .sectors-grid {
+                grid-template-columns:
+                    1fr;
+            }
+
+            .card,
+            .service-card {
+                min-height:
+                    auto;
+            }
+
+            .card {
+                min-height:
+                    300px;
+            }
+
+            .sectors-grid {
+                gap: 10px;
+            }
+
+            .sector-card {
+                min-height:
+                    135px;
+            }
+
+            .process-item {
+                grid-template-columns:
+                    40px 1fr 20px;
+
+                gap: 14px;
+            }
+
+            .process-content h3 {
+                font-size:
+                    16px;
+            }
+
+            .process-content p {
+                font-size:
+                    12px;
+            }
+
+            .cta-box {
+                padding:
+                    65px 25px;
+            }
+
+            .contact-form {
+                padding:
+                    22px;
+            }
+
+            .form-row {
+                grid-template-columns:
+                    1fr;
+            }
+
+            .footer-inner {
+                padding:
+                    35px 0;
+
+                flex-direction:
+                    column;
+
+                align-items:
+                    flex-start;
+            }
+
+            .footer-links {
+                flex-wrap:
+                    wrap;
+            }
+
+            .floating-assistant {
+                width: 52px;
+                height: 52px;
+
+                right: 17px;
+                bottom: 17px;
+            }
+
+        }
+
+
+        @media (prefers-reduced-motion: reduce) {
+
+            html {
+                scroll-behavior: auto;
+            }
+
+            *,
+            *::before,
+            *::after {
+                animation-duration:
+                    0.01ms !important;
+
+                animation-iteration-count:
+                    1 !important;
+
+                transition-duration:
+                    0.01ms !important;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================================================
+         THREE.JS
+    ========================================================== -->
+
+    <div id="three-background"></div>
+
+    <div class="background-gradient"></div>
+
+    <div class="noise"></div>
+
+
+    <!-- =========================================================
+         NAVBAR
+    ========================================================== -->
+
+    <header class="navbar" id="navbar">
+
+        <div class="navbar-inner">
+
+
+            <!-- BRAND -->
+
+            <a
+                href="#inicio"
+                class="brand"
+                aria-label="REBORNTECH Inicio"
+            >
+
+                <div class="brand-logo">
+    <img src="Logo.png" alt="Logo Centro Nacional de Inteligencia Artificial - REBORNTECH">
+                </div>
+
+                <div class="brand-info">
+
+                    <span class="brand-name">
+                        REBORNTECH
+                    </span>
+
+                    <span class="brand-subtitle">
+                        Centro Nacional de Inteligencia Artificial
+                    </span>
+
+                </div>
+
+            </a>
+
+
+            <!-- NAVIGATION -->
+
+            <nav aria-label="Navegación principal">
+
+                <ul class="nav-links">
+
+                    <li>
+                        <a
+                            href="#inicio"
+                            class="nav-link active"
+                        >
+                            Inicio
+                        </a>
+                    </li>
+
+                    <li>
+                        <a
+                            href="#nosotros"
+                            class="nav-link"
+                        >
+                            Nosotros
+                        </a>
+                    </li>
+
+                    <li>
+                        <a
+                            href="#servicios"
+                            class="nav-link"
+                        >
+                            Servicios
+                        </a>
+                    </li>
+
+                    <li>
+                        <a
+                            href="#sectores"
+                            class="nav-link"
+                        >
+                            Sectores
+                        </a>
+                    </li>
+
+                    <li>
+                        <a
+                            href="#metodologia"
+                            class="nav-link"
+                        >
+                            Cómo trabajamos
+                        </a>
+                    </li>
+
+                </ul>
+
+            </nav>
+
+
+            <!-- CTA -->
+
+            <a
+                href="#contacto"
+                class="nav-cta"
+            >
+                Agenda tu asesoría
+            </a>
+
+
+            <!-- MOBILE -->
+
+            <button
+                class="menu-toggle"
+                id="menu-toggle"
+                aria-label="Abrir menú"
+                aria-expanded="false"
+            >
+                <span></span>
+            </button>
+
+
+        </div>
+
+    </header>
+
+
+    <!-- =========================================================
+         MAIN
+    ========================================================== -->
+
+    <main>
+
+
+        <!-- =====================================================
+             HERO
+        ====================================================== -->
+
+        <section
+            class="hero"
+            id="inicio"
+        >
+
+            <div class="hero-grid"></div>
+
+            <div class="container">
+
+                <div class="hero-content">
+
+
+                    <div class="hero-badge hero-animate">
+
+                        <span class="hero-badge-dot"></span>
+
+                        Inteligencia · Tecnología · Futuro
+
+                    </div>
+
+
+                    <h1 class="hero-title">
+
+                        <span class="hero-title-line">
+
+                            <span class="hero-title-word">
+                                INTELIGENCIA
+                            </span>
+
+                        </span>
+
+                        <span class="hero-title-line">
+
+                            <span
+                                class="hero-title-word hero-gradient"
+                            >
+                                QUE TRANSFORMA.
+                            </span>
+
+                        </span>
+
+                    </h1>
+
+
+                    <p class="hero-description hero-animate">
+
+                        En REBORNTECH desarrollamos soluciones
+                        de inteligencia artificial que convierten
+                        los desafíos de hoy en oportunidades para
+                        el futuro.
+
+                    </p>
+
+
+                    <div class="hero-actions hero-animate">
+
+                        <a
+                            href="#servicios"
+                            class="button button-primary"
+                        >
+                            Explorar soluciones
+
+                            <span class="button-arrow">
+                                →
+                            </span>
+                        </a>
+
+                        <a
+                            href="#nosotros"
+                            class="button button-secondary"
+                        >
+                            Conocer REBORNTECH
+                        </a>
+
+                    </div>
+
+
+                    <div class="hero-status hero-animate">
+
+                        <span class="hero-status-item">
+                            IA aplicada
+                        </span>
+
+                        <span class="hero-status-item">
+                            Automatización
+                        </span>
+
+                        <span class="hero-status-item">
+                            Soluciones inteligentes
+                        </span>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+
+            <div class="hero-scroll">
+
+                
+
+                <div class="hero-scroll-line"></div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             FEATURE STRIP
+        ====================================================== -->
+
+        <section class="feature-strip">
+
+            <div class="feature-track">
+
+                <!-- PRIMER GRUPO -->
+
+                <div class="feature-item">
+
+                    <span class="feature-icon">
+                        ◈
+                    </span>
+
+                    Inteligencia Artificial
+
+                </div>
+
+                <div class="feature-item">
+
+                    <span class="feature-icon">
+                        ◇
+                    </span>
+
+                    Automatización
+
+                </div>
+
+                <div class="feature-item">
+
+                    <span class="feature-icon">
+                        ◉
+                    </span>
+
+                    IA Local
+
+                </div>
+
+                <div class="feature-item">
+
+                    <span class="feature-icon">
+                        ◎
+                    </span>
+
+                    Privacidad
+
+                </div>
+
+                <div class="feature-item">
+
+                    <span class="feature-icon">
+                        ✦
+                    </span>
+
+                    Innovación
+
+                </div>
+
+                <div class="feature-item">
+
+                    <span class="feature-icon">
+                        ◌
+                    </span>
+
+                    Consultoría
+
+                </div>
+
+                <!-- SEGUNDO GRUPO -->
+
+                <div class="feature-item">
+
+                    <span class="feature-icon">
+                        ◈
+                    </span>
+
+                    Inteligencia Artificial
+
+                </div>
+
+                <div class="feature-item">
+
+                    <span class="feature-icon">
+                        ◇
+                    </span>
+
+                    Automatización
+
+                </div>
+
+                <div class="feature-item">
+
+                    <span class="feature-icon">
+                        ◉
+                    </span>
+
+                    IA Local
+
+                </div>
+
+                <div class="feature-item">
+
+                    <span class="feature-icon">
+                        ◎
+                    </span>
+
+                    Privacidad
+
+                </div>
+
+                <div class="feature-item">
+
+                    <span class="feature-icon">
+                        ✦
+                    </span>
+
+                    Innovación
+
+                </div>
+
+                <div class="feature-item">
+
+                    <span class="feature-icon">
+                        ◌
+                    </span>
+
+                    Consultoría
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             NOSOTROS / ACOMPAÑAMIENTO
+        ====================================================== -->
+
+        <section
+            class="section accompaniment"
+            id="nosotros"
+        >
+
+            <div class="container">
+
+
+                <div class="section-header reveal">
+
+                    <div class="section-badge">
+                        Nuestro acompañamiento
+                    </div>
+
+                    <h2 class="section-title">
+
+                        Asesoría · Capacitación ·
+                        Implementación
+
+                    </h2>
+
+                    <p class="section-description">
+
+                        Del diagnóstico inicial a la puesta
+                        en marcha, te acompañamos en cada
+                        etapa del camino hacia una operación
+                        más inteligente.
+
+                    </p>
+
+                </div>
+
+
+                <div class="accompaniment-grid">
+
+
+                    <article class="card reveal">
+
+                        <span class="card-number">
+                            01
+                        </span>
+
+                        <div>
+
+                            <div class="card-icon">
+                                ◉
+                            </div>
+
+                            <h3>
+                                Asesoría
+                            </h3>
+
+                            <p>
+                                Analizamos tus necesidades y
+                                encontramos oportunidades reales
+                                donde la inteligencia artificial
+                                puede generar valor.
+                            </p>
+
+                        </div>
+
+                        <a
+                            href="#contacto"
+                            class="card-link"
+                        >
+                            Ver servicio
+
+                            <span>
+                                →
+                            </span>
+
+                        </a>
+
+                    </article>
+
+
+                    <article class="card reveal">
+
+                        <span class="card-number">
+                            02
+                        </span>
+
+                        <div>
+
+                            <div class="card-icon">
+                                ◇
+                            </div>
+
+                            <h3>
+                                Capacitación
+                            </h3>
+
+                            <p>
+                                Enseñamos a utilizar herramientas
+                                de IA desde cero, con un lenguaje
+                                claro, práctico y orientado a
+                                resultados.
+                            </p>
+
+                        </div>
+
+                        <a
+                            href="#contacto"
+                            class="card-link"
+                        >
+                            Ver servicio
+
+                            <span>
+                                →
+                            </span>
+
+                        </a>
+
+                    </article>
+
+
+                    <article class="card reveal">
+
+                        <span class="card-number">
+                            03
+                        </span>
+
+                        <div>
+
+                            <div class="card-icon">
+                                ◌
+                            </div>
+
+                            <h3>
+                                Implementación
+                            </h3>
+
+                            <p>
+                                Convertimos la estrategia en
+                                soluciones funcionales que puedan
+                                integrarse a los procesos de tu
+                                organización.
+                            </p>
+
+                        </div>
+
+                        <a
+                            href="#contacto"
+                            class="card-link"
+                        >
+                            Ver servicio
+
+                            <span>
+                                →
+                            </span>
+
+                        </a>
+
+                    </article>
+
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             SERVICIOS
+        ====================================================== -->
+
+        <section
+            class="section services"
+            id="servicios"
+        >
+
+            <div class="container">
+
+
+                <div class="section-header reveal">
+
+                    <div class="section-badge">
+                        Servicios
+                    </div>
+
+                    <h2 class="section-title">
+
+                        Soluciones para cada
+                        necesidad.
+
+                    </h2>
+
+                    <p class="section-description">
+
+                        Desde organizaciones que están comenzando
+                        hasta equipos que quieren llevar su uso de
+                        inteligencia artificial al siguiente nivel.
+
+                    </p>
+
+                </div>
+
+
+                <div class="services-grid">
+
+
+                    <article class="service-card reveal">
+
+                        <div>
+
+                            <div class="service-top">
+
+                                <div class="card-icon">
+                                    ◉
+                                </div>
+
+                                <span class="service-index">
+                                    01
+                                </span>
+
+                            </div>
+
+                            <h3>
+                                Consultoría en Inteligencia Artificial
+                            </h3>
+
+                            <p>
+                                Identificación de oportunidades,
+                                diagnóstico tecnológico y diseño
+                                de estrategias de IA orientadas
+                                a resultados.
+                            </p>
+
+                        </div>
+
+                        <div class="service-footer">
+
+                            <span class="service-tag">
+                                Estrategia
+                            </span>
+
+                            <span class="service-arrow">
+                                ↗
+                            </span>
+
+                        </div>
+
+                    </article>
+
+
+                    <article class="service-card reveal">
+
+                        <div>
+
+                            <div class="service-top">
+
+                                <div class="card-icon">
+                                    ◇
+                                </div>
+
+                                <span class="service-index">
+                                    02
+                                </span>
+
+                            </div>
+
+                            <h3>
+                                Capacitación y alfabetización en IA
+                            </h3>
+
+                            <p>
+                                Formación práctica para equipos,
+                                profesionales y organizaciones
+                                que quieren aprovechar la IA.
+                            </p>
+
+                        </div>
+
+                        <div class="service-footer">
+
+                            <span class="service-tag">
+                                Educación
+                            </span>
+
+                            <span class="service-arrow">
+                                ↗
+                            </span>
+
+                        </div>
+
+                    </article>
+
+
+                    <article class="service-card reveal">
+
+                        <div>
+
+                            <div class="service-top">
+
+                                <div class="card-icon">
+                                    ✦
+                                </div>
+
+                                <span class="service-index">
+                                    03
+                                </span>
+
+                            </div>
+
+                            <h3>
+                                Soluciones especializadas por sector
+                            </h3>
+
+                            <p>
+                                Diseñamos aplicaciones de IA
+                                adaptadas a los retos particulares
+                                de cada industria.
+                            </p>
+
+                        </div>
+
+                        <div class="service-footer">
+
+                            <span class="service-tag">
+                                Especialización
+                            </span>
+
+                            <span class="service-arrow">
+                                ↗
+                            </span>
+
+                        </div>
+
+                    </article>
+
+
+                    <article class="service-card reveal">
+
+                        <div>
+
+                            <div class="service-top">
+
+                                <div class="card-icon">
+                                    ◎
+                                </div>
+
+                                <span class="service-index">
+                                    04
+                                </span>
+
+                            </div>
+
+                            <h3>
+                                Automatización inteligente
+                            </h3>
+
+                            <p>
+                                Automatizamos tareas y procesos
+                                repetitivos para liberar tiempo
+                                y mejorar la productividad.
+                            </p>
+
+                        </div>
+
+                        <div class="service-footer">
+
+                            <span class="service-tag">
+                                Automatización
+                            </span>
+
+                            <span class="service-arrow">
+                                ↗
+                            </span>
+
+                        </div>
+
+                    </article>
+
+
+                    <article class="service-card reveal">
+
+                        <div>
+
+                            <div class="service-top">
+
+                                <div class="card-icon">
+                                    ◈
+                                </div>
+
+                                <span class="service-index">
+                                    05
+                                </span>
+
+                            </div>
+
+                            <h3>
+                                Tecnología e infraestructura
+                            </h3>
+
+                            <p>
+                                Acompañamos la selección de
+                                herramientas, equipos, servicios
+                                y plataformas necesarias.
+                            </p>
+
+                        </div>
+
+                        <div class="service-footer">
+
+                            <span class="service-tag">
+                                Tecnología
+                            </span>
+
+                            <span class="service-arrow">
+                                ↗
+                            </span>
+
+                        </div>
+
+                    </article>
+
+
+                    <article class="service-card reveal">
+
+                        <div>
+
+                            <div class="service-top">
+
+                                <div class="card-icon">
+                                    ◐
+                                </div>
+
+                                <span class="service-index">
+                                    06
+                                </span>
+
+                            </div>
+
+                            <h3>
+                                Soluciones locales y privadas
+                            </h3>
+
+                            <p>
+                                Implementaciones orientadas a
+                                privacidad, control de datos y
+                                escenarios con conectividad limitada.
+                            </p>
+
+                        </div>
+
+                        <div class="service-footer">
+
+                            <span class="service-tag">
+                                IA privada
+                            </span>
+
+                            <span class="service-arrow">
+                                ↗
+                            </span>
+
+                        </div>
+
+                    </article>
+
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             SECTORES
+        ====================================================== -->
+
+        <section
+            class="section"
+            id="sectores"
+        >
+
+            <div class="container">
+
+
+                <div class="section-header reveal">
+
+                    <div class="section-badge">
+                        Para todos los sectores
+                    </div>
+
+                    <h2 class="section-title">
+                        La IA aplicada
+                        al mundo real.
+                    </h2>
+
+                    <p class="section-description">
+
+                        La inteligencia artificial puede
+                        transformar procesos en prácticamente
+                        cualquier industria.
+
+                    </p>
+
+                </div>
+
+
+                <div class="sectors-grid">
+
+
+                    <article class="sector-card reveal">
+
+                        <div class="sector-icon">
+                            ♡
+                        </div>
+
+                        <div>
+                            <div class="sector-name">
+                                Salud
+                            </div>
+
+                            <div class="sector-description">
+                                Soluciones inteligentes
+                            </div>
+                        </div>
+
+                    </article>
+
+
+                    <article class="sector-card reveal">
+
+                        <div class="sector-icon">
+                            ◫
+                        </div>
+
+                        <div>
+                            <div class="sector-name">
+                                Educación
+                            </div>
+
+                            <div class="sector-description">
+                                Formación y aprendizaje
+                            </div>
+                        </div>
+
+                    </article>
+
+
+                    <article class="sector-card reveal">
+
+                        <div class="sector-icon">
+                            ◇
+                        </div>
+
+                        <div>
+                            <div class="sector-name">
+                                Deportes
+                            </div>
+
+                            <div class="sector-description">
+                                Análisis y rendimiento
+                            </div>
+                        </div>
+
+                    </article>
+
+
+                    <article class="sector-card reveal">
+
+                        <div class="sector-icon">
+                            ◎
+                        </div>
+
+                        <div>
+                            <div class="sector-name">
+                                Finanzas
+                            </div>
+
+                            <div class="sector-description">
+                                Automatización y análisis
+                            </div>
+                        </div>
+
+                    </article>
+
+
+                    <article class="sector-card reveal">
+
+                        <div class="sector-icon">
+                            △
+                        </div>
+
+                        <div>
+                            <div class="sector-name">
+                                Arquitectura
+                            </div>
+
+                            <div class="sector-description">
+                                Diseño y visualización
+                            </div>
+                        </div>
+
+                    </article>
+
+
+                    <article class="sector-card reveal">
+
+                        <div class="sector-icon">
+                            ◌
+                        </div>
+
+                        <div>
+                            <div class="sector-name">
+                                Restaurantes
+                            </div>
+
+                            <div class="sector-description">
+                                Operación inteligente
+                            </div>
+                        </div>
+
+                    </article>
+
+
+                    <article class="sector-card reveal">
+
+                        <div class="sector-icon">
+                            ✦
+                        </div>
+
+                        <div>
+                            <div class="sector-name">
+                                Empresas
+                            </div>
+
+                            <div class="sector-description">
+                                Productividad y crecimiento
+                            </div>
+                        </div>
+
+                    </article>
+
+
+                    <article class="sector-card reveal">
+
+                        <div class="sector-icon">
+                            +
+                        </div>
+
+                        <div>
+                            <div class="sector-name">
+                                Tu sector
+                            </div>
+
+                            <div class="sector-description">
+                                Hablemos de posibilidades
+                            </div>
+                        </div>
+
+                    </article>
+
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             METODOLOGÍA
+        ====================================================== -->
+
+        <section
+            class="section methodology"
+            id="metodologia"
+        >
+
+            <div class="container">
+
+
+                <div class="methodology-layout">
+
+
+                    <div class="methodology-copy reveal">
+
+                        <div class="section-badge">
+                            Cómo trabajamos
+                        </div>
+
+                        <h2>
+                            De la idea
+                            a la solución.
+                        </h2>
+
+                        <p>
+
+                            No se trata simplemente de utilizar
+                            inteligencia artificial. Se trata de
+                            encontrar dónde puede generar un
+                            impacto real y construir el camino
+                            para hacerlo posible.
+
+                        </p>
+
+                    </div>
+
+
+                    <div class="process-list">
+
+
+                        <div class="process-item reveal">
+
+                            <div class="process-number">
+                                01
+                            </div>
+
+                            <div class="process-content">
+
+                                <h3>
+                                    Diagnóstico
+                                </h3>
+
+                                <p>
+                                    Entendemos tu organización,
+                                    procesos y objetivos.
+                                </p>
+
+                            </div>
+
+                            <div class="process-arrow">
+                                →
+                            </div>
+
+                        </div>
+
+
+                        <div class="process-item reveal">
+
+                            <div class="process-number">
+                                02
+                            </div>
+
+                            <div class="process-content">
+
+                                <h3>
+                                    Estrategia
+                                </h3>
+
+                                <p>
+                                    Identificamos oportunidades
+                                    y priorizamos las soluciones.
+                                </p>
+
+                            </div>
+
+                            <div class="process-arrow">
+                                →
+                            </div>
+
+                        </div>
+
+
+                        <div class="process-item reveal">
+
+                            <div class="process-number">
+                                03
+                            </div>
+
+                            <div class="process-content">
+
+                                <h3>
+                                    Implementación
+                                </h3>
+
+                                <p>
+                                    Convertimos la estrategia
+                                    en herramientas funcionales.
+                                </p>
+
+                            </div>
+
+                            <div class="process-arrow">
+                                →
+                            </div>
+
+                        </div>
+
+
+                        <div class="process-item reveal">
+
+                            <div class="process-number">
+                                04
+                            </div>
+
+                            <div class="process-content">
+
+                                <h3>
+                                    Evolución
+                                </h3>
+
+                                <p>
+                                    Medimos, optimizamos y
+                                    buscamos nuevas oportunidades.
+                                </p>
+
+                            </div>
+
+                            <div class="process-arrow">
+                                →
+                            </div>
+
+                        </div>
+
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             CTA
+        ====================================================== -->
+
+        <section class="cta-section">
+
+            <div class="container">
+
+                <div class="cta-box reveal">
+
+                    <h2>
+                        Hagamos que la
+                        tecnología trabaje para ti.
+                    </h2>
+
+                    <p>
+
+                        Cuéntanos qué quieres mejorar,
+                        automatizar o transformar.
+                        Nosotros exploramos contigo
+                        las posibilidades.
+
+                    </p>
+
+                    <a
+                        href="#contacto"
+                        class="button button-primary"
+                    >
+                        Comenzar conversación
+
+                        <span class="button-arrow">
+                            →
+                        </span>
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             CONTACTO
+        ====================================================== -->
+
+        <section
+            class="section"
+            id="contacto"
+        >
+
+            <div class="container">
+
+
+                <div class="contact-grid">
+
+
+                    <div class="contact-copy reveal">
+
+                        <div class="section-badge">
+                            Contacto
+                        </div>
+
+                        <h2>
+                            Hablemos de
+                            lo que viene.
+                        </h2>
+
+                        <p>
+
+                            Estamos listos para conocer
+                            tu proyecto, entender tus
+                            necesidades y explorar cómo
+                            la inteligencia artificial
+                            puede ayudarte.
+
+                        </p>
+
+
+                        <div class="contact-info">
+
+                            <span class="contact-info-item">
+                                Centro Nacional de Inteligencia Artificial
+                            </span>
+
+                            <span class="contact-info-item">
+                                REBORNTECH
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <form
+                        class="contact-form reveal"
+                        id="contact-form"
+                    >
+
+                        <div class="form-row">
+
+                            <div class="form-group">
+
+                                <label for="name">
+                                    Nombre
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="name"
+                                    name="name"
+                                    placeholder="Tu nombre"
+                                    required
+                                >
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label for="email">
+                                    Correo
+                                </label>
+
+                                <input
+                                    type="email"
+                                    id="email"
+                                    name="email"
+                                    placeholder="tu@email.com"
+                                    required
+                                >
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="company">
+                                Organización
+                            </label>
+
+                            <input
+                                type="text"
+                                id="company"
+                                name="company"
+                                placeholder="Empresa u organización"
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="message">
+                                ¿En qué podemos ayudarte?
+                            </label>
+
+                            <textarea
+                                id="message"
+                                name="message"
+                                placeholder="Cuéntanos brevemente sobre tu proyecto..."
+                                required
+                            ></textarea>
+
+                        </div>
+
+
+                        <button
+                            type="submit"
+                            class="button button-primary form-submit"
+                        >
+                            Enviar mensaje
+
+                            <span class="button-arrow">
+                                →
+                            </span>
+
+                        </button>
+
+                    </form>
+
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+    <!-- =========================================================
+         FOOTER
+    ========================================================== -->
+
+    <footer>
+
+        <div class="container">
+
+            <div class="footer-inner">
+
+
+                <div class="footer-brand">
+
+                    <strong>
+                        REBORNTECH
+                    </strong>
+
+                    <span>
+                        Centro Nacional de Inteligencia Artificial
+                    </span>
+
+                </div>
+
+
+                <div class="footer-links">
+
+                    <a href="#inicio">
+                        Inicio
+                    </a>
+
+                    <a href="#nosotros">
+                        Nosotros
+                    </a>
+
+                    <a href="#servicios">
+                        Servicios
+                    </a>
+
+                    <a href="#sectores">
+                        Sectores
+                    </a>
+
+                    <a href="#contacto">
+                        Contacto
+                    </a>
+
+                </div>
+
+
+                <div class="copyright">
+
+                    © 2026 REBORNTECH
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <!-- =========================================================
+         FLOATING ASSISTANT
+    ========================================================== -->
+
+    <button
+        class="floating-assistant"
+        id="assistant-button"
+        aria-label="Asistente REBORNTECH"
+        title="Asistente REBORNTECH"
+    >
+
+        <span class="assistant-icon">
+
+            <span class="assistant-antenna"></span>
+
+        </span>
+
+    </button>
+
+
+    <!-- =========================================================
+         JAVASCRIPT
+    ========================================================== -->
+
+    <script>
+
+        "use strict";
+
+
+        /* =====================================================
+           01. CONFIGURACIÓN
+        ====================================================== */
+
+        gsap.registerPlugin(ScrollTrigger);
+
+
+        const reducedMotion =
+            window.matchMedia(
+                "(prefers-reduced-motion: reduce)"
+            ).matches;
+
+
+        const isMobileDevice =
+            window.innerWidth <= 800;
+
+
+        const CONFIG = {
+
+            particles: {
+                count:
+                    isMobileDevice ? 600 : 1300,
+                radius: 5.8,
+                size: 0.018,
+                opacity: 0.48
+            },
+
+            colors: {
+                purple: 0x8b5cf6,
+                white: 0xffffff,
+                gold: 0xf3bd64
+            },
+
+            heroLogo: {
+                desktop: {
+                    glyphs: 1500,
+                    dots: 480,
+                    glyphSize: 0.075,
+                    dotSize: 0.016,
+                    pixelRatio: 2
+                },
+                mobile: {
+                    glyphs: 520,
+                    dots: 0,
+                    glyphSize: 0.115,
+                    dotSize: 0.016,
+                    pixelRatio: 1.4
+                }
+            }
+
+        };
+
+
+        /* =====================================================
+           02. DOM
+        ====================================================== */
+
+        const DOM = {
+
+            navbar:
+                document.getElementById("navbar"),
+
+            menuToggle:
+                document.getElementById("menu-toggle"),
+
+            hero:
+                document.getElementById("inicio"),
+
+            threeBackground:
+                document.getElementById("three-background"),
+
+            contactForm:
+                document.getElementById("contact-form"),
+
+            assistantButton:
+                document.getElementById("assistant-button"),
+
+            revealElements:
+                document.querySelectorAll(".reveal"),
+
+            cards:
+                document.querySelectorAll(".card"),
+
+            navLinks:
+                document.querySelectorAll(".nav-link")
+
+        };
+
+
+        /* =====================================================
+           03. MOBILE MENU
+        ====================================================== */
+
+        function initializeMobileMenu() {
+
+            if (!DOM.menuToggle) {
+                return;
+            }
+
+            DOM.menuToggle.addEventListener(
+                "click",
+                () => {
+
+                    const isOpen =
+                        DOM.navbar.classList.toggle(
+                            "mobile-open"
+                        );
+
+                    DOM.menuToggle.setAttribute(
+                        "aria-expanded",
+                        String(isOpen)
+                    );
+
+                }
+            );
+
+
+            DOM.navLinks.forEach(
+                (link) => {
+
+                    link.addEventListener(
+                        "click",
+                        () => {
+
+                            DOM.navbar.classList.remove(
+                                "mobile-open"
+                            );
+
+                            DOM.menuToggle.setAttribute(
+                                "aria-expanded",
+                                "false"
+                            );
+
+                        }
+                    );
+
+                }
+            );
+
+        }
+
+
+        /* =====================================================
+           04. HERO INTRO
+        ====================================================== */
+
+        function initializeHeroAnimation() {
+
+            const timeline =
+                gsap.timeline({
+                    defaults: {
+                        ease: "power4.out"
+                    }
+                });
+
+
+            timeline
+                .from(
+                    ".navbar",
+                    {
+                        y: -30,
+                        opacity: 0,
+                        duration: 0.9
+                    }
+                )
+
+                .from(
+                    ".hero-badge",
+                    {
+                        y: 25,
+                        opacity: 0,
+                        duration: 0.7
+                    },
+                    "-=0.45"
+                )
+
+                .from(
+                    ".hero-title-word",
+                    {
+                        yPercent: 115,
+                        opacity: 0,
+                        duration: 1.15,
+                        stagger: 0.12
+                    },
+                    "-=0.35"
+                )
+
+                .from(
+                    ".hero-animate",
+                    {
+                        y: 25,
+                        opacity: 0,
+                        duration: 0.8,
+                        stagger: 0.08
+                    },
+                    "-=0.55"
+                );
+
+        }
+
+
+
+
+
+        /* =====================================================
+           05. SCROLL REVEALS
+        ====================================================== */
+
+        function initializeScrollAnimations() {
+
+            const cardSelector =
+                ".card, .service-card, .sector-card";
+
+
+            const clearInline =
+                (targets) => {
+
+                    gsap.set(
+                        targets,
+                        {
+                            clearProps:
+                                "transform,opacity,filter,scale"
+                        }
+                    );
+
+                };
+
+
+            DOM.revealElements.forEach(
+                (element) => {
+
+                    if (
+                        element.matches(
+                            cardSelector
+                        )
+                    ) {
+                        return;
+                    }
+
+
+                    gsap.fromTo(
+                        element,
+
+                        {
+                            y: 54,
+                            opacity: 0,
+                            filter: "blur(10px)"
+                        },
+
+                        {
+                            y: 0,
+                            opacity: 1,
+                            filter: "blur(0px)",
+                            duration: 1.05,
+                            ease: "power3.out",
+
+                            scrollTrigger: {
+
+                                trigger: element,
+
+                                start:
+                                    "top 93%",
+
+                                once: true
+
+                            },
+
+                            onComplete:
+                                clearInline
+
+                        }
+                    );
+
+                }
+            );
+
+
+            [
+                ".accompaniment-grid",
+                ".services-grid",
+                ".sectors-grid"
+            ].forEach(
+                (selector) => {
+
+                    const grid =
+                        document.querySelector(
+                            selector
+                        );
+
+
+                    if (!grid) {
+                        return;
+                    }
+
+
+                    const items =
+                        grid.querySelectorAll(
+                            cardSelector
+                        );
+
+
+                    if (
+                        items.length ===
+                        0
+                    ) {
+                        return;
+                    }
+
+
+                    gsap.fromTo(
+                        items,
+
+                        {
+                            y: 80,
+                            opacity: 0,
+                            scale: 0.94,
+                            filter: "blur(8px)"
+                        },
+
+                        {
+                            y: 0,
+                            opacity: 1,
+                            scale: 1,
+                            filter: "blur(0px)",
+                            duration: 1.05,
+                            stagger: 0.09,
+                            ease: "power3.out",
+
+                            scrollTrigger: {
+
+                                trigger: grid,
+
+                                start:
+                                    "top 91%",
+
+                                once: true
+
+                            },
+
+                            onComplete:
+                                clearInline
+
+                        }
+                    );
+
+                }
+            );
+
+        }
+
+
+        /* =====================================================
+           06. CARD MOUSE LIGHT
+        ====================================================== */
+
+        function initializeCardInteraction() {
+
+            const cards =
+                document.querySelectorAll(
+                    ".card, .service-card, .sector-card"
+                );
+
+
+            if (
+                cards.length ===
+                0
+            ) {
+                return;
+            }
+
+
+            const setGlowVars =
+                (card, event) => {
+
+                    const rect =
+                        card.getBoundingClientRect();
+
+                    const x =
+                        event.clientX -
+                        rect.left;
+
+                    const y =
+                        event.clientY -
+                        rect.top;
+
+
+                    card.style.setProperty(
+                        "--mouse-x",
+                        `${x}px`
+                    );
+
+                    card.style.setProperty(
+                        "--mouse-y",
+                        `${y}px`
+                    );
+
+                    card.style.setProperty(
+                        "--glare-x",
+                        `${(x / rect.width) * 100}%`
+                    );
+
+                    card.style.setProperty(
+                        "--glare-y",
+                        `${(y / rect.height) * 100}%`
+                    );
+
+                    const beamDeg =
+                        Math.atan2(
+                            y - rect.height / 2,
+                            x - rect.width / 2
+                        ) *
+                        (180 / Math.PI);
+
+                    card.style.setProperty(
+                        "--beam-deg",
+                        `${beamDeg.toFixed(1)}deg`
+                    );
+
+                };
+
+
+            const resetGlowVars =
+                (card) => {
+
+                    card.style.setProperty(
+                        "--mouse-x",
+                        "50%"
+                    );
+
+                    card.style.setProperty(
+                        "--mouse-y",
+                        "50%"
+                    );
+
+                    card.style.setProperty(
+                        "--beam-deg",
+                        "0deg"
+                    );
+
+                };
+
+
+            if (
+                isMobileDevice ||
+                reducedMotion
+            ) {
+
+                cards.forEach(
+                    (card) => {
+
+                        card.addEventListener(
+                            "pointermove",
+                            (event) =>
+                                setGlowVars(
+                                    card,
+                                    event
+                                )
+                        );
+
+                        card.addEventListener(
+                            "pointerleave",
+                            () =>
+                                resetGlowVars(
+                                    card
+                                )
+                        );
+
+                    }
+                );
+
+                return;
+
+            }
+
+
+            /* ARO DE LUZ QUE SIGUE AL CURSOR */
+
+            cards.forEach(
+                (card) => {
+
+                    const spark =
+                        document.createElement(
+                            "i"
+                        );
+
+                    spark.className =
+                        "card-spark";
+
+                    card.appendChild(
+                        spark
+                    );
+
+                }
+            );
+
+
+            const state =
+                new Map();
+
+
+            cards.forEach(
+                (card) => {
+
+                    const data = {
+
+                        tx: 0,
+                        ty: 0,
+
+                        x: 0,
+                        y: 0,
+
+                        tglare: 0,
+                        glare: 0,
+
+                        phase:
+                            (card.offsetTop +
+                            card.offsetLeft) *
+                            0.11
+
+                    };
+
+                    state.set(
+                        card,
+                        data
+                    );
+
+
+                    card.addEventListener(
+                        "pointermove",
+                        (event) => {
+
+                            const rect =
+                                card.getBoundingClientRect();
+
+                            const nx =
+                                (event.clientX -
+                                rect.left) /
+                                rect.width;
+
+                            const ny =
+                                (event.clientY -
+                                rect.top) /
+                                rect.height;
+
+
+                            data.tx =
+                                nx - 0.5;
+
+                            data.ty =
+                                ny - 0.5;
+
+                            setGlowVars(
+                                card,
+                                event
+                            );
+
+                        }
+                    );
+
+
+                    card.addEventListener(
+                        "pointerenter",
+                        (event) =>
+                            setGlowVars(
+                                card,
+                                event
+                            )
+                    );
+
+
+                    card.addEventListener(
+                        "pointerleave",
+                        () => {
+
+                            data.tx = 0;
+                            data.ty = 0;
+
+                            resetGlowVars(
+                                card
+                            );
+
+                        }
+                    );
+
+                }
+            );
+
+
+            const render =
+                (now) => {
+
+                    const time =
+                        now /
+                        1000;
+
+
+                    cards.forEach(
+                        (card) => {
+
+                            const d =
+                                state.get(
+                                    card
+                                );
+
+                            const max =
+                                card.matches(
+                                    ".sector-card"
+                                )
+                                    ? 5
+                                    : 8;
+
+
+                            const k =
+                                0.14;
+
+                            d.x +=
+                                (
+                                    d.tx -
+                                    d.x
+                                ) *
+                                k;
+
+                            d.y +=
+                                (
+                                    d.ty -
+                                    d.y
+                                ) *
+                                k;
+
+
+                            card.style.setProperty(
+                                "--ry",
+                                `${
+                                    (d.x * max).toFixed(3)
+                                }deg`
+                            );
+
+                            card.style.setProperty(
+                                "--rx",
+                                `${
+                                    (-d.y * max).toFixed(3)
+                                }deg`
+                            );
+
+                            card.style.setProperty(
+                                "--fly",
+                                `${
+                                    (
+                                        Math.sin(
+                                            time * 1.7 +
+                                            d.phase
+                                        ) *
+                                        3.4
+                                    ).toFixed(2)
+                                }px`
+                            );
+
+                            card.style.setProperty(
+                                "--px",
+                                d.x.toFixed(3)
+                            );
+
+                            card.style.setProperty(
+                                "--py",
+                                d.y.toFixed(3)
+                            );
+
+                        }
+                    );
+
+
+                    requestAnimationFrame(
+                        render
+                    );
+
+                };
+
+
+            requestAnimationFrame(
+                render
+            );
+
+        }
+
+
+        /* =====================================================
+           07. NAV ACTIVE STATE
+        ====================================================== */
+
+        function initializeNavigation() {
+
+            const sections =
+                document.querySelectorAll(
+                    "main section[id]"
+                );
+
+
+            const observer =
+                new IntersectionObserver(
+                    (entries) => {
+
+                        entries.forEach(
+                            (entry) => {
+
+                                if (!entry.isIntersecting) {
+                                    return;
+                                }
+
+
+                                DOM.navLinks.forEach(
+                                    (link) => {
+
+                                        link.classList.remove(
+                                            "active"
+                                        );
+
+                                        const target =
+                                            link.getAttribute(
+                                                "href"
+                                            );
+
+
+                                        if (
+                                            target ===
+                                            `#${entry.target.id}`
+                                        ) {
+
+                                            link.classList.add(
+                                                "active"
+                                            );
+
+                                        }
+
+                                    }
+                                );
+
+                            }
+                        );
+
+                    },
+
+                    {
+                        rootMargin:
+                            "-35% 0px -55% 0px"
+                    }
+                );
+
+
+            sections.forEach(
+                (section) => {
+
+                    observer.observe(section);
+
+                }
+            );
+
+        }
+
+
+        /* =====================================================
+           08. THREE.JS
+        ====================================================== */
+
+        let scene;
+        let camera;
+        let renderer;
+
+        let particles;
+        let core;
+
+        let animationFrame;
+
+        let coreTravel = 0;
+
+
+        const pointer = {
+
+            currentX: 0,
+            currentY: 0,
+
+            targetX: 0,
+            targetY: 0
+
+        };
+
+
+        function createThreeScene() {
+
+            if (
+                typeof THREE === "undefined" ||
+                !DOM.threeBackground
+            ) {
+                return;
+            }
+
+
+            /* SCENE */
+
+            scene =
+                new THREE.Scene();
+
+
+            /* CAMERA */
+
+            camera =
+                new THREE.PerspectiveCamera(
+                    55,
+                    window.innerWidth /
+                    window.innerHeight,
+                    0.1,
+                    100
+                );
+
+
+            camera.position.z = 7;
+
+
+            /* RENDERER */
+
+            renderer =
+                new THREE.WebGLRenderer({
+                    antialias: true,
+                    alpha: true,
+                    powerPreference: "high-performance"
+                });
+
+
+            renderer.setPixelRatio(
+                Math.min(
+                    window.devicePixelRatio,
+                    2
+                )
+            );
+
+
+            renderer.setSize(
+                window.innerWidth,
+                window.innerHeight
+            );
+
+
+            DOM.threeBackground.appendChild(
+                renderer.domElement
+            );
+
+
+            /* PARTICLES */
+
+            createParticles();
+
+
+            /* CORE */
+
+            createCore();
+
+
+            /* RESIZE */
+
+            window.addEventListener(
+                "resize",
+                handleThreeResize
+            );
+
+
+            /* POINTER */
+
+            window.addEventListener(
+                "pointermove",
+                handlePointerMove,
+                {
+                    passive: true
+                }
+            );
+
+
+            /* START */
+
+            animateThree();
+
+        }
+
+
+        /* =====================================================
+           09. PARTICLES
+        ====================================================== */
+
+        function createParticles() {
+
+            const count =
+                CONFIG.particles.count;
+
+
+            const positions =
+                new Float32Array(
+                    count * 3
+                );
+
+
+            const randomValues =
+                new Float32Array(
+                    count
+                );
+
+
+            for (
+                let i = 0;
+                i < count;
+                i++
+            ) {
+
+                const radius =
+                    CONFIG.particles.radius *
+                    (
+                        0.35 +
+                        Math.pow(
+                            Math.random(),
+                            0.65
+                        ) *
+                        0.65
+                    );
+
+
+                const theta =
+                    Math.random() *
+                    Math.PI *
+                    2;
+
+
+                const phi =
+                    Math.acos(
+                        2 *
+                        Math.random() -
+                        1
+                    );
+
+
+                positions[i * 3] =
+                    radius *
+                    Math.sin(phi) *
+                    Math.cos(theta);
+
+
+                positions[i * 3 + 1] =
+                    radius *
+                    Math.sin(phi) *
+                    Math.sin(theta);
+
+
+                positions[i * 3 + 2] =
+                    radius *
+                    Math.cos(phi);
+
+
+                randomValues[i] =
+                    Math.random();
+
+            }
+
+
+            const geometry =
+                new THREE.BufferGeometry();
+
+
+            geometry.setAttribute(
+                "position",
+                new THREE.BufferAttribute(
+                    positions,
+                    3
+                )
+            );
+
+
+            const material =
+                new THREE.PointsMaterial({
+
+                    color:
+                        CONFIG.colors.purple,
+
+                    size:
+                        CONFIG.particles.size,
+
+                    transparent: true,
+
+                    opacity:
+                        CONFIG.particles.opacity,
+
+                    depthWrite: false,
+
+                    blending:
+                        THREE.AdditiveBlending
+
+                });
+
+
+            particles =
+                new THREE.Points(
+                    geometry,
+                    material
+                );
+
+
+            scene.add(
+                particles
+            );
+
+        }
+
+
+        /* =====================================================
+           10. CORE
+        ====================================================== */
+
+        function createCore() {
+
+            /* LOGO REBORNTECH EN PUNTOS 3D
+               (reemplaza al planeta geom�trico) */
+
+            let cells;
+
+            try {
+
+                cells =
+                    decodeLogoGrid();
+
+                if (
+                    !cells ||
+                    cells.length === 0
+                ) {
+                    return;
+                }
+
+            } catch (error) {
+
+                return;
+
+            }
+
+
+            const makeDigitTexture =
+                (char) => {
+
+                    const cv =
+                        document.createElement(
+                            "canvas"
+                        );
+
+                    cv.width =
+                        cv.height =
+                        128;
+
+                    const g =
+                        cv.getContext(
+                            "2d"
+                        );
+
+                    g.clearRect(
+                        0,
+                        0,
+                        128,
+                        128
+                    );
+
+                    g.shadowColor =
+                        "rgba(167,139,250,0.9)";
+
+                    g.shadowBlur =
+                        28;
+
+                    g.fillStyle =
+                        "#fdfcff";
+
+                    g.font =
+                        '800 72px "Inter", ui-monospace, monospace';
+
+                    g.textAlign =
+                        "center";
+
+                    g.textBaseline =
+                        "middle";
+
+                    g.fillText(
+                        char,
+                        64,
+                        68
+                    );
+
+                    const tex =
+                        new THREE.CanvasTexture(
+                            cv
+                        );
+
+                    tex.minFilter =
+                        THREE.LinearFilter;
+
+                    return tex;
+
+                };
+
+
+            const w =
+                LOGO_GRID.w;
+
+            const h =
+                LOGO_GRID.h;
+
+            const spanX =
+                isMobileDevice
+                    ? 2.7
+                    : 5.3;
+
+            const spanY =
+                spanX *
+                (h / w);
+
+
+            const glyphN =
+                isMobileDevice
+                    ? 1600
+                    : 4600;
+
+
+            const makeGlyphCloud =
+                (chars) => {
+
+                    const positions =
+                        new Float32Array(
+                            glyphN * 3
+                        );
+
+                    for (
+                        let i = 0;
+                        i < glyphN;
+                        i++
+                    ) {
+
+                        const src =
+                            cells[
+                                Math.floor(
+                                    Math.random() *
+                                    cells.length
+                                )
+                            ];
+
+                        const si =
+                            i * 3;
+
+                        positions[si] =
+                            (src.u - 0.5) *
+                            spanX;
+
+                        positions[si + 1] =
+                            (0.5 - src.v) *
+                            spanY;
+
+                        positions[si + 2] =
+                            (src.lum - 0.5) *
+                            0.16 +
+                            (
+                                Math.random() -
+                                0.5
+                            ) *
+                            0.1;
+
+                    }
+
+                    const geometry =
+                        new THREE.BufferGeometry();
+
+                    geometry.setAttribute(
+                        "position",
+                        new THREE.BufferAttribute(
+                            positions,
+                            3
+                        )
+                    );
+
+                    const material =
+                        new THREE.PointsMaterial({
+                            map:
+                                makeDigitTexture(
+                                    chars
+                                ),
+                            size:
+                                isMobileDevice
+                                    ? 0.095
+                                    : 0.07,
+                            color:
+                                0xffffff,
+                            transparent:
+                                true,
+                            opacity:
+                                0.92,
+                            alphaTest:
+                                0.05,
+                            depthWrite:
+                                false,
+                            sizeAttenuation:
+                                true,
+                            blending:
+                                THREE.AdditiveBlending
+                        });
+
+                    const mesh =
+                        new THREE.Points(
+                            geometry,
+                            material
+                        );
+
+                    mesh.name =
+                        "logoGlyphs";
+
+                    return mesh;
+
+                };
+
+
+            const group =
+                new THREE.Group();
+
+            group.name =
+                "logoCore";
+
+
+            const glyphs =
+                [
+                    makeGlyphCloud("0"),
+                    makeGlyphCloud("1")
+                ];
+
+
+            glyphs.forEach(
+                (g) =>
+                    group.add(g)
+            );
+
+
+            /* PUNTOS VIOLETA DE DETALLE */
+
+            let dotMesh =
+                null;
+
+            if (
+                !isMobileDevice
+            ) {
+
+                const dotN =
+                    760;
+
+                const dp =
+                    new Float32Array(
+                        dotN * 3
+                    );
+
+                for (
+                    let i = 0;
+                    i < dotN;
+                    i++
+                ) {
+
+                    const src =
+                        cells[
+                            Math.floor(
+                                Math.random() *
+                                cells.length
+                            )
+                        ];
+
+                    const si =
+                        i * 3;
+
+                    dp[si] =
+                        (src.u - 0.5) *
+                        spanX;
+
+                    dp[si + 1] =
+                        (0.5 - src.v) *
+                        spanY;
+
+                    dp[si + 2] =
+                        (src.lum - 0.5) *
+                        0.4 +
+                        (
+                            Math.random() -
+                            0.5
+                        ) *
+                        0.22;
+
+                }
+
+                const dgeom =
+                    new THREE.BufferGeometry();
+
+                dgeom.setAttribute(
+                    "position",
+                    new THREE.BufferAttribute(
+                        dp,
+                        3
+                    )
+                );
+
+                const dmat =
+                    new THREE.PointsMaterial({
+                        color:
+                            0x9472ff,
+                        size:
+                            0.028,
+                        transparent:
+                            true,
+                        opacity:
+                            0.55,
+                        depthWrite:
+                            false,
+                        sizeAttenuation:
+                            true,
+                        blending:
+                            THREE.AdditiveBlending
+                    });
+
+                dotMesh =
+                    new THREE.Points(
+                        dgeom,
+                        dmat
+                    );
+
+                dotMesh.name =
+                    "logoDots";
+
+                group.add(
+                    dotMesh
+                );
+
+            }
+
+
+            /* ANILLO ORBITAL (vibe planeta) */
+
+            const ring =
+                new THREE.Mesh(
+                    new THREE.TorusGeometry(
+                        spanX * 0.78,
+                        0.013,
+                        10,
+                        140
+                    ),
+                    new THREE.MeshBasicMaterial({
+                        color:
+                            CONFIG.colors.purple,
+                        transparent:
+                            true,
+                        opacity:
+                            0.22,
+                        blending:
+                            THREE.AdditiveBlending
+                    })
+                );
+
+            ring.name =
+                "logoRing";
+
+            ring.rotation.x =
+                Math.PI / 2.05;
+
+            group.add(
+                ring
+            );
+
+
+            const materials =
+                [
+                    glyphs[0].material,
+                    glyphs[1].material
+                ];
+
+            if (dotMesh) {
+                materials.push(
+                    dotMesh.material
+                );
+            }
+
+            group.userData.materials =
+                materials;
+
+            group.userData.baseOpacity =
+                materials.map(
+                    (m) => m.opacity
+                );
+
+
+            group.scale.setScalar(
+                0.98
+            );
+
+            core =
+                group;
+
+            scene.add(
+                core
+            );
+
+        }
+
+
+        /* =====================================================
+           11. POINTER
+        ====================================================== */
+
+        function handlePointerMove(event) {
+
+            pointer.targetX =
+                (
+                    event.clientX /
+                    window.innerWidth
+                ) *
+                2 -
+                1;
+
+
+            pointer.targetY =
+                -(
+                    event.clientY /
+                    window.innerHeight
+                ) *
+                2 +
+                1;
+
+        }
+
+
+        /* =====================================================
+           12. THREE ANIMATION
+        ====================================================== */
+
+        function animateThree() {
+
+            animationFrame =
+                requestAnimationFrame(
+                    animateThree
+                );
+
+
+            const elapsed =
+                performance.now() *
+                0.0001;
+
+
+            /* SUAVIZADO */
+
+            pointer.currentX +=
+                (
+                    pointer.targetX -
+                    pointer.currentX
+                ) *
+                0.025;
+
+
+            pointer.currentY +=
+                (
+                    pointer.targetY -
+                    pointer.currentY
+                ) *
+                0.025;
+
+
+            /* PARTICLES */
+
+            if (particles) {
+
+                particles.rotation.y =
+                    elapsed * 0.65;
+
+                particles.rotation.x =
+                    Math.sin(
+                        elapsed * 0.4
+                    ) * 0.08;
+
+
+                particles.position.x =
+                    pointer.currentX *
+                    0.15;
+
+
+                particles.position.y =
+                    pointer.currentY *
+                    0.15;
+
+            }
+
+
+            /* CORE (LOGO 3D) */
+
+            if (core) {
+
+                core.rotation.y =
+                    elapsed * 0.75;
+
+                core.rotation.x =
+                    Math.sin(
+                        elapsed * 0.4
+                    ) *
+                    0.1 +
+                    coreTravel *
+                    0.18;
+
+                core.rotation.z =
+                    coreTravel *
+                    0.5;
+
+                core.position.x =
+                    pointer.currentX *
+                    0.08 +
+                    coreTravel *
+                    1.15;
+
+                core.position.y =
+                    pointer.currentY *
+                    0.08 +
+                    Math.sin(
+                        performance.now() *
+                        0.0006
+                    ) *
+                    0.045 +
+                    coreTravel *
+                    1.6;
+
+                core.position.z =
+                    -coreTravel *
+                    4.2;
+
+                /* atenuaci�n sutil hacia el viaje */
+
+                const fade =
+                    1 -
+                    Math.min(
+                        1,
+                        coreTravel * 1.15
+                    );
+
+                const mats =
+                    core.userData.materials;
+
+                const opacities =
+                    core.userData.baseOpacity;
+
+                if (
+                    mats &&
+                    opacities
+                ) {
+
+                    for (
+                        let i = 0;
+                        i < mats.length;
+                        i++
+                    ) {
+
+                        mats[i].opacity =
+                            opacities[i] *
+                            fade;
+
+                    }
+
+                }
+
+            }
+
+
+            renderer.render(
+                scene,
+                camera
+            );
+
+        }
+
+
+        /* =====================================================
+           13. THREE RESIZE
+        ====================================================== */
+
+        function handleThreeResize() {
+
+            if (
+                !camera ||
+                !renderer
+            ) {
+                return;
+            }
+
+
+            camera.aspect =
+                window.innerWidth /
+                window.innerHeight;
+
+
+            camera.updateProjectionMatrix();
+
+
+            renderer.setSize(
+                window.innerWidth,
+                window.innerHeight
+            );
+
+        }
+
+
+        /* =====================================================
+           14. THREE SCROLL
+        ====================================================== */
+
+        function initializeThreeScroll() {
+
+            if (!particles || !core) {
+                return;
+            }
+
+
+            gsap.to(
+                particles.rotation,
+                {
+                    y:
+                        particles.rotation.y +
+                        Math.PI * 0.8,
+
+                    scrollTrigger: {
+
+                        trigger: ".hero",
+
+                        start: "top top",
+
+                        end: "bottom top",
+
+                        scrub: 2
+
+                    }
+                }
+            );
+
+
+            gsap.to(
+                particles.position,
+                {
+                    z: -2,
+
+                    scrollTrigger: {
+
+                        trigger: ".hero",
+
+                        start: "top top",
+
+                        end: "bottom top",
+
+                        scrub: 2
+
+                    }
+                }
+            );
+
+
+            /* VIAJE DEL LOGO EN EL SCROLL */
+
+            ScrollTrigger.create({
+
+                trigger: ".hero",
+
+                start: "top top",
+
+                end: "bottom top",
+
+                scrub: true,
+
+                onUpdate:
+                    (self) => {
+
+                        coreTravel =
+                            self.progress;
+
+                    }
+
+            });
+
+        }
+
+
+        /* =====================================================
+           15. CINEMATIC SCROLL
+        ====================================================== */
+
+        function initializeCinematicScroll() {
+
+            if (reducedMotion) {
+                return;
+            }
+
+
+            const hero =
+                DOM.hero;
+
+
+            if (hero) {
+
+                gsap.to(
+                    ".hero-content",
+                    {
+                        y: -150,
+
+                        scale: 0.97,
+
+                        ease: "none",
+
+                        scrollTrigger: {
+
+                            trigger: hero,
+
+                            start: "top top",
+
+                            end: "bottom top",
+
+                            scrub: true
+
+                        }
+                    }
+                );
+
+
+                gsap.to(
+                    ".hero-content",
+                    {
+                        opacity: 0,
+
+                        ease: "none",
+
+                        scrollTrigger: {
+
+                            trigger: hero,
+
+                            start: "18% top",
+
+                            end: "62% top",
+
+                            scrub: true
+
+                        }
+                    }
+                );
+
+
+                gsap.to(
+                    ".hero-grid",
+                    {
+                        rotationX: 16,
+
+                        transformOrigin:
+                            "50% 0%",
+
+                        ease: "none",
+
+                        scrollTrigger: {
+
+                            trigger: hero,
+
+                            start: "top top",
+
+                            end: "bottom top",
+
+                            scrub: true
+
+                        }
+                    }
+                );
+
+            }
+
+
+            document
+                .querySelectorAll(
+                    ".section-header"
+                )
+                .forEach(
+                    (header) => {
+
+                        gsap.fromTo(
+                            header.querySelector(
+                                ".section-title"
+                            ),
+                            {
+                                y: 34
+                            },
+                            {
+                                y: 0,
+
+                                ease: "none",
+
+                                scrollTrigger: {
+
+                                    trigger: header,
+
+                                    start:
+                                        "top bottom",
+
+                                    end:
+                                        "top 30%",
+
+                                    scrub: true
+
+                                }
+                            }
+                        );
+
+
+                        gsap.fromTo(
+                            header.querySelector(
+                                ".section-badge"
+                            ),
+                            {
+                                y: 22
+                            },
+                            {
+                                y: 0,
+
+                                ease: "none",
+
+                                scrollTrigger: {
+
+                                    trigger: header,
+
+                                    start:
+                                        "top bottom",
+
+                                    end:
+                                        "top 30%",
+
+                                    scrub: true
+
+                                }
+                            }
+                        );
+
+                    }
+                );
+
+
+            const methodology =
+                document.querySelector(
+                    ".methodology-copy"
+                );
+
+
+            if (methodology) {
+
+                methodology
+                    .querySelectorAll(
+                        "h2, p, .section-badge"
+                    )
+                    .forEach(
+                        (child) => {
+
+                            gsap.fromTo(
+                                child,
+                                {
+                                    y: 30
+                                },
+                                {
+                                    y: 0,
+
+                                    ease: "none",
+
+                                    scrollTrigger: {
+
+                                        trigger:
+                                            ".methodology-layout",
+
+                                        start:
+                                            "top bottom",
+
+                                        end:
+                                            "top 40%",
+
+                                        scrub: true
+
+                                    }
+                                }
+                            );
+
+                        }
+                    );
+
+            }
+
+
+            const ctaBox =
+                document.querySelector(
+                    ".cta-box"
+                );
+
+
+            if (ctaBox) {
+
+                gsap.fromTo(
+                    ctaBox.querySelectorAll(
+                        "h2, p, .button"
+                    ),
+                    {
+                        y: 26
+                    },
+                    {
+                        y: 0,
+
+                        stagger: 0.08,
+
+                        ease: "none",
+
+                        scrollTrigger: {
+
+                            trigger: ctaBox,
+
+                            start:
+                                "top 90%",
+
+                            end:
+                                "top 55%",
+
+                            scrub: true
+
+                        }
+                    }
+                );
+
+            }
+
+
+            document
+                .querySelectorAll(
+                    ".process-item"
+                )
+                .forEach(
+                    (item, index) => {
+
+                        gsap.fromTo(
+                            item,
+                            {
+                                x: index % 2
+                                    ? 30
+                                    : -30
+                            },
+                            {
+                                x: 0,
+
+                                ease: "none",
+
+                                scrollTrigger: {
+
+                                    trigger:
+                                        ".process-list",
+
+                                    start:
+                                        "top 85%",
+
+                                    end: "bottom 30%",
+
+                                    scrub: true
+
+                                }
+                            }
+                        );
+
+                    }
+                );
+
+
+            ScrollTrigger.refresh();
+
+        }
+
+
+        /* =====================================================
+           15.1 NAVBAR SCROLL STATE
+        ====================================================== */
+
+        function initializeNavbarScroll() {
+
+            let ticking =
+                false;
+
+
+            const update =
+                () => {
+
+                    DOM.navbar.classList.toggle(
+                        "is-scrolled",
+                        window.scrollY > 40
+                    );
+
+                    ticking =
+                        false;
+
+                };
+
+
+            window.addEventListener(
+                "scroll",
+                () => {
+
+                    if (ticking) {
+                        return;
+                    }
+
+                    ticking =
+                        true;
+
+                    requestAnimationFrame(
+                        update
+                    );
+
+                },
+                { passive: true }
+            );
+
+
+            update();
+
+        }
+
+
+        /* =====================================================
+           15.2 LOGO CORE (THREE.JS GRID BINARIO)
+        ====================================================== */
+
+        const LOGO_GRID =
+            {
+                w: 160,
+                h: 107,
+                n: 2120,
+                data: "kwI3kgRskQVukgVtkAZtkQZskgZtjwdukAdskQdskgdsjghRjwhskAhtkQhskghtjgltjwltkAltkQlskgkvjQptjgptjwptkAptkQptjAtsjQtujgttjwttkAttkQtsiwxsjAxsjQxtjgxtjwxtkAxtkQxsiw1sjA1tjQ1tjg1tjw1tkA1tkQ1sig5siw5tjA5ujQ5tjg5tjw5tkA5tkQ5tiQ9rig9tiw9tjA9sjQ9sjg9tjw9tkA9tkQ83iBBriRBtihBtixBtjBBsjRBtjhBsjxBskBBthxFsiBFtiRFtihFtixFtjBFtjRFtjhFsjxFtkBFthhJihxJsiBJtiRJtihJtixJtjBJtjRJtjhJtjxJtkBJshhNthxNtiBNtiRNtihNtixNtjBNtjRNtjhNsjxNtkBNshRRshhRuhxRtiBRtiRRtihRtixRtjBRtjRRtjhRtjxRtkBRrhBVthRVthhVthxVtiBVuiRVtihVtixVtjBVtjRVujhVtjxVtkBVvgxZshBZthRZthhZthxZtiBZuiRZtihZsixZtjBZtjRZtjhZtjxZsghdqgxdthBdthRdthhdthxdtiBdsiRdtihdtixdtjBdtjRdtjhdtjxdtgRgrghhtgxhthBhthRhthhhthxhtiBhtiRhtihhtixhtjBhtjRhtjhhtjxhtgRlughlvgxluhBlthRlthhlthxltiBlsiRltihltixltjBltjRltjhlsjxltgBpsgRptghpugxpuhBpthRpthhpthxptiBptiRpuihptixptjBpujRptjhpsjxpsfxtsgBttgRtughttgxtuhBtthRtthhtthxttiBttiRttihtuixttjBttjRtujhtsjxtrfhxpfxxsgBxtgRxtghxtgxxthBxthRxthhxthxxuiBxtiRxtihxuixxujBxtjRxujhxsjxxqfR1vfh1tfx1tgB1sgR1tgh1sgx1thB1thR1thh1shx1tiB1tiR1tih1tix1tjB1tjR1tjh1sfB4ufR5sfh5ufx5sgB5tgR5tgh5sgx5thB5thR5shh5thx5tiB5uiR5uih5tix5tjB5ujR5sfB9sfR9sfh9tfx9tgB9tgR9sgh9tgx9thB9shR9thh9thx9tiB9tiR9tih9uix9tjB9seyBsfCBtfSBtfiBtfyBtgCBtgSBsgiBugyBshCBshSBshiBthyBtiCBtiSBuiiBtiyBreiFteyFtfCFtfSFtfiFtfyFsgCFtgSFtgiFtgyFshCFthSFshiFthyFtiCFuiSFtiiFsiyFYeSJqeiJteyJtfCJtfSJsfiJtfyJtgCJsgSJtgiJugyJthCJthSJthiJshyJtiCJuiSJsiiJseCNueSNreiNseyNsfCNtfSNtfiNtfyNtgCNsgSNtgiNugyNuhCNthSNthiNthyNtiCNtiSNqeCRqeSRseiRteyRtfCRtfSRtfiRsfyRsgCRsgSRtgiRtgyRuhCRthSRthiRthyRtiCRtdyVreCVseSVseiVteyVtfCVtfSVtfiVtfyVtgCVtgSVtgiVtgyVthCVthSVthiVthyVtdiZrdyZseCZseSZteiZteyZtfCZtfSZtfiZtfyZtgCZtgSZtgiZtgyZthCZthSZuhiZtdSdrdidtdydseCdseSdteidteydtfCdtfSdtfidtfydtgCdtgSdtgidtgydthCdthSdsdChqdShtdihsdyhteChseShteihteyhtfChtfShufihtfyhtgChtgShtgihtgyhthChrhShjcylrdCltdSltdilsdylteClseSlteilteyltfClsfSltfiltfylsgClsgSlugiltgylshClocipCcypsdCptdSptdiptdypteCpseSpseipteypsfCptfSptfiptfypsgCpsgSptgipsgypqcitscyttdCttdSttdittdytteCtteStteitseyttfCttfStsfittfytsgCttgStsgitscSxtcixtcyxtdCxtdSxtdixtdyxteCxseSxteixteyxtfCxtfSxtfixtfyxtgCxtgSxscC1rcS1sci1tcy1tdC1tdS1tdi1tdy1teC1teS1tei1tey1tfC1ufS1tfi1ufy1tgC1sby5rcC5scS5sci5tcy5tdC5tdS5tdi5tdy5ueC5teS5tei5tey5tfC5ufS5tfi5tfy5sbi9rby9tcC9tcS9sci9tcy9tdC9tdS9udi9tdy9ueC9teS9tei9tey9tfC9ufS9tfi9sbTBsbjBtbzBucDBtcTBtcjBsczBtdDBtdTBtdjBtdzBteDBueTBuejBuezBtfDBufTBsfjBvbTFrbjFtbzFtcDFtcTFtcjFtczFtdDFtdTFtdjFtdzFteDFteTFuejFtezFtfDFtfTFsbDJsbTJtbjJtbzJtcDJtcTJtcjJuczJtdDJtdTJtdjJtdzJteDJteTJtejJtezJufDJuazNsbDNtbTNtbjNtbzNtcDNtcTNtcjNtczNtdDNtdTNtdjNtdzNteDNteTNuejNuezNuajRrazRubDRtbTRtbjRtbzRtcDRtcTRtcjRtczRtdDRtdTRtdjRtdzRteDRteTRtejRraTVsajVsazVsbDVtbTVtbjVubzVtcDVucTVtcjVtczVtdDVtdTVtdjVudzVueDVteTVsaDZsaTZtajZtazZtbDZtbTZtbjZtbzZucDZtcTZtcjZtczZtdDZudTZtdjZtdzZteDZteTYsZzdnaDduaTdtajdtazdtbDdtbTdtbjdubzducDdtcTducjduczdtdDdudTdtdjdtdzdteDc3Zjg+ZzhsaDhtaThtajhsazhsbDhtbThtbjhtbzhtcDhtcThucjhtczhudDhudThudjhtdzhqZjlsZzltaDltaTltajluazltbDltbTltbjltbzltcDltcTltcjluczltdDludTltdjlsZTprZjptZzptaDptaTptajptazpubDptbTptbjpsbzptcDptcTptcjpuczptdDptdTpqZDtrZTtsZjttZzttaDttaTttajttazttbDttbTttbjttbztscDttcTttcjttcztsdDtrYzxsZDxtZTxtZjxtZzxsaDxtaTxsajxtazxtbDxtbTxtbjxtbzxtcDxtcTxtcjxtczxtYj1rYz1tZD1tZT1tZj1tZz1taD1taT1saj1saz1tbD1tbT1tbj1tbz1tcD1tcT1tcj1tYT5qYj5uYz5tZD5sZT5tZj5uZz5uaD5taT5saj5taz5tbD5tbT5tbj5tbz5tcD5scT5sLD9tLT9sLj9sYD9iYT9tYj9tYz9tZD9tZT9uZj9tZz9taD9uaT9taj9taz9tbD9tbT9ubj9tbz9tcD9scT9rK0BsLEBuLUBuLkBuL0BuMEBsMUBbX0BnYEBtYUBuYkBuY0BuZEBuZUBtZkBtZ0BtaEBtaUBtakBua0BtbEBtbUBtbkBtb0BtcEBsKkFtK0FuLEFuLUFvLkFuL0FvMEFtMUFtMkFtM0FrX0FsYEFuYUFtYkFtY0FtZEFtZUFtZkFtZ0FtaEFtaUFtakFta0FtbEFtbUFtbkFtb0FsKUJsKkJtK0JuLEJtLUJvLkJuL0JvMEJvMUJvMkJuM0JuNEJuNUJsXkJsX0JtYEJtYUJtYkJtY0JtZEJtZUJtZkJtZ0JtaEJtaUJuakJua0JtbEJtbUJtbkJtKENrKUNsKkNtK0NtLENtLUNuLkNuL0NuMENvMUNuMkNuM0NwNENvNUNtNkNtN0NuOENsXUNsXkNuX0NtYENuYUNtYkNtY0NtZENtZUNtZkNsZ0NtaENtaUNvakNta0NtbENubUNsJ0RsKERtKURtKkRtK0RtLERtLURtLkRtL0RuMERuMURuMkRtM0RuNERuNURuNkRuN0RuOERuOURtOkRuXERsXURtXkRtX0RtYERuYURtYkRtY0RuZERsZURsZkRtZ0RtaERuaURuakRua0RtbERtJkVtJ0VuKEVtKUVtKkVtK0VtLEVtLUVtLkVtL0VuMEVtMUVtMkVtM0VuNEVtNUVtNkVuN0VuOEVuOUVuOkVtO0VtPEVtPUVwW0VtXEVtXUVtXkVtX0VtYEVtYUVtYkVtY0VtZEVsZUVuZkVtZ0VtaEVuaUVuakVta0VsJUZtJkZvJ0ZuKEZtKUZtKkZtK0ZtLEZtLUZtLkZtL0ZuMEZtMUZuMkZtM0ZuNEZuNUZvNkZuN0ZuOEZtOUZuOkZuO0ZuPEZtPUZuPkZuP0ZsWkZsW0ZuXEZtXUZuXkZtX0ZtYEZtYUZtYkZtY0ZsZEZsZUZtZkZtZ0ZuaEZuaUZuakZua0ZaI0duJEdsJUdtJkduJ0dtKEduKUdtKkduK0dtLEdtLUduLkdtL0dtMEduMUdtMkdtM0duNEduNUdtNkduN0duOEduOUduOkduO0duPEduPUdvPkdvP0dtQEdsQUdsQkduWUdqWkdtW0dtXEdtXUdtXkdtX0dtYEdtYUdtYkduY0dtZEdtZUdtZkdtZ0dtaEdtaUdtakdvIkhvI0hsJEhuJUhtJkhuJ0huKEhuKUhtKkhtK0huLEhtLUhtLkhuL0htMEhtMUhtMkhuM0huNEhtNUhtNkhtN0htOEhtOUhtOkhuO0htPEhtPUhtPkhtP0huQEhuQUhsQkhtQ0hsREhtWEhuWUhtWkhtW0htXEhtXUhtXkhtX0htYEhsYUhsYkhtY0htZEhuZUhtZkhuZ0htaEhsaUhuIUlsIklsI0ltJEltJUltJkluJ0ltKEluKUltKkltK0ltLEltLUluLkluL0ltMEltMUltMkluM0ltNEltNUltNkltN0ltOEltOUltOkltO0luPEluPUluPkltP0luQEltQUltQkluQ0luREluRUltRkltR0lZV0lrWEltWUluWkltW0ltXEltXUltXkltX0ltYElsYUltYkltY0ltZEltZUltZkltZ0ltaElsIEpsIUpsIkptI0puJEptJUptJkptJ0puKEptKUptKkpuK0puLEpuLUpuLkptL0psMEptMUpsMkpuM0puNEpuNUptNkptN0ptOEptOUpuOkpuO0ptPEpuPUpuPkpuP0puQEpuQUpuQkpuQ0puREpuRUpuRkpuR0puSEptSUptVkopV0puWEptWUptWkptW0ptXEptXUptXkpuX0ptYEptYUptYkptY0ptZEpuZUptZkptZ0ptH0trIEtsIUttIkttI0ttJEttJUtuJktuJ0tuKEttKUtuKkttK0tuLEtuLUtuLktuL0tsMUtuMkttM0tsNEttNUttNkttN0ttOEtuOUttOktuO0tuPEtuPUttPktuP0ttQEttQUtuQktuQ0tuREtuRUtuRktuR0tuSEtuSUtuSkttS0ttVkttV0tuWEtuWUttWkttW0ttXEttXUtuXkttX0tuYEtsYUtsYkttY0ttZEtvZUtvZktsHkxtH0xtIExtIUxuIkxtI0xtJExuJUxuJkxtJ0xtKExuKUxuKkxuK0xvLExuLUxuLkxuNExtNUxsNkxtN0xtOExtOUxuOkxuO0xuPExtPUxuPkxuP0xtQExtQUxuQkxtQ0xuRExuRUxvRkxuR0xvSExuSUxuSkxuS0xuTExuTUxsTkxqVUxtVkxtV0xtWExtWUxuWkxtW0xtXExtXUxtXkxtX0xtYExtYUxtYkxtY0xtZExtZUxtHU1rHk1tH01uIE1vIU1uIk1tI01tJE1tJU1tJk1tJ01tKE1uKU1uKk1uK01uLE1tLU1uNk1sN01tOE1tOU1tOk1uO01uPE1tPU1tPk1uP01uQE1tQU1uQk1tQ01uRE1uRU1vRk1vR01vSE1uSU1uSk1uS01uTE1uTU1uTk1tT01tUE1uVE1tVU1tVk1tV01tWE1tWU1uWk1tW01tXE1tXU1tXk1tX01tYE1tYU1uYk1tY01uZE1tHE5sHU5uHk5tH05uIE5uIU5uIk5tI05tJE5uJU5uJk5tJ05uKE5tKU5tKk5tK05vLE5uOE5aOU5tOk5tO05tPE5tPU5tPk5tP05tQE5uQU5vQk5uQ05uRE5uRU5uRk5vR05uSE5uSU5uSk5uS05uTE5uTU5uTk5uT05uUE5uUU5uUk5tU05tVE5uVU5tVk5tV05tWE5tWU5tWk5uW05uXE5uXU5tXk5tX05tYE5tYU5uYk5tY05uZE4zG09sHE9uHU9tHk9tH09uIE9uIU9uIk9tI09tJE9uJU9vJk9uJ09uKE9tKU9tKk9tK09AO09sPE9sPU9tPk9uP09tQE9tQU9uQk9vQ09vRE9uRU9uRk9vR09uSE9tSU9uSk9uS09tTE9tTU9uTk9uT09uUE9uUU9uUk9tU09uVE9tVU9tVk9tV09tWE9tWU9tWk9vW09uXE9uXU9uXk9uX09uYE9uYU9tYk9sY09pGlBsG1BvHFBuHVBtHlBuH1BtIFBtIVBtIlBtI1BuJFBvJVBvJlBvJ1BuKFBuKVBtPVBwPlBuP1BtQFBuQVBtQlBuQ1BuRFBuRVBvRlBuR1BtSFBtSVBuSlBtS1BtTFBuTVBuTlBvT1BuUFBuUVBuUlBtU1BuVFBtVVBuVlBuV1BtWFBtWVBtWlBtW1BtXFBuXVBuXlBuX1BuYFBuYVBsYlBrGFEwGVFsGlFuG1FuHFFuHVFuHlFtH1FtIFFtIVFuIlFtI1FtJFFuJVFuJlFuJ1FtKFFtQFFtQVFsQlFuQ1FvRFFuRVFuRlFvR1FuSFFtSVFtSlFuS1FuTFFtTVFtTlFtT1FuUFFuUVFuUlFuU1FuVFFtVVFuVlFtV1FtWFFtWVFtWlFtW1FtXFFuXVFuXlFuX1FtYFFtYVFrGFJsGVJtGlJtG1JuHFJtHVJuHlJuH1JtIFJtIVJuIlJuI1JuJFJvJVJuJlJuJ1JtQlJtQ1JsRFJsRVJuRlJtR1JtSFJuSVJtSlJtS1JtTFJtTVJuTlJvT1JtUFJtUVJtUlJtU1JtVFJuVVJtVlJtV1JtWFJtWVJtWlJtW1JtXFJtXVJuXlJtX1JuYFJtFlNvF1NsGFNtGVNuGlNtG1NtHFNtHVNtHlNtH1NtIFNtIVNtIlNuI1NuJFNuJVNtJlNqRFNmRVNsRlNsR1NtSFNtSVNtSlNuS1NtTFNuTVNtTlNtT1NuUFNuUVNtUlNtU1NtVFNtVVNtVlNtV1NtWFNuWVNtWlNtW1NuXFNtXVNtXlNsX1NsFVRtFlRtF1RtGFRtGVRtGlRtG1RuHFRsHVRtHlRuH1RtIFRuIVRtIlRtI1RtJFRtJVRtRlQzR1RsSFRtSVRtSlRuS1RuTFRtTVRuTlRuT1RuUFRuUVRtUlRtU1RtVFRtVVRtVlRtV1RtWFRuWVRtWlRtW1RuXFRtXVRuXlRsFFVrFVVsFlVtF1VtGFVtGVVtGlVtG1VtHFVtHVVtHlVtH1VuIFVtIVVtIlVuI1VtJFUuSVVsSlVtS1VtTFVtTVVuTlVuT1VtUFVuUVVuUlVvU1VtVFVtVVVtVlVtV1VuWFVuWVVtWlVtW1VtXFVtXVVsE1ZsFFZsFVZuFlZvF1ZtGFZtGVZtGlZuG1ZtHFZuHVZuHlZtH1ZtIFZtIVZtIlZsS1ZQTFZtTVZsTlZtT1ZuUFZtUVZuUlZuU1ZuVFZtVVZuVlZtV1ZtWFZtWVZvWlZuW1ZtXFZsEldrE1dtFFdtFVduFldtF1dtGFdtGVdtGldtG1dtHFdtHVdtHlduH1dsIFdsIVdtTldsT1duUFdtUVduUlduU1dtVFdtVVdtVldtV1dtWFdtWVduWldtW1dtEVhvElhsE1huFFhtFVhtFlhuF1htGFhuGVhuGlhuG1huHFhtHVhtHlhtH1hsIFhsUFhuUVhsUlhuU1huVFhuVVhtVlhtV1htWFhtWVhuWlhsW1g9EVlsEllsE1ltFFluFVluFlltF1luGFluGVluGlluG1ltHFltHVltHlltH1lrUllEU1lsVFlsVVlsVlltV1luWFluWVltWllrEVptElpsE1puFFptFVptFlptF1ptGFpuGVptGlpuG1ptHFpsHVptHlpMVVpsVlpuV1ptWFptWVptEVttEltuE1ttFFtuFVttFlttF1tuGFtuGVtuGlttG1ttHFttHVsrV1t0WFtvEFxeEVxtElxtE1xvFFxvFVxvFlxuF1xtGFxuGVxuGlxtG1xrEF1rEV1tEl1uE11uFF1uFV1uFl1uF11uGF1tGV1tGl1tEF5sEV5tEl5uE15uFF5uFV5uFl5uF15tGF5sGV5qEF9sEV9tEl9tE19tFF9tFV9uFl9uF19tGF9uD2BvEGBsEWBtEmBtE2BtFGBtFWBuFmBsF2BvD2FtEGFtEWFuEmFtE2FuFGFuFWFuD2JsEGJuEWJuEmJuE2JtFGJsD2NtEGNvEWNuEmNuE2NrDmRpD2RuEGRuEWRtEmRtDmVtD2VtEGVtEWVpDmZuD2ZtEGZkDmdsDWhF"
+            };
+
+
+        const decodeLogoGrid =
+            () => {
+
+                const bin =
+                    atob(
+                        LOGO_GRID.data
+                    );
+
+                const u8 =
+                    new Uint8Array(
+                        bin.length
+                    );
+
+                for (
+                    let i = 0;
+                    i < bin.length;
+                    i++
+                ) {
+                    u8[i] =
+                        bin.charCodeAt(i);
+                }
+
+                const cells =
+                    [];
+
+                for (
+                    let i = 0;
+                    i < LOGO_GRID.n;
+                    i++
+                ) {
+
+                    cells.push({
+                        u:
+                            u8[i * 3] /
+                            LOGO_GRID.w,
+                        v:
+                            u8[i * 3 + 1] /
+                            LOGO_GRID.h,
+                        lum:
+                            u8[i * 3 + 2] /
+                            255
+                    });
+
+                }
+
+                return cells;
+
+            };
+
+
+
+
+
+        /* =====================================================
+           16. CONTACT FORM
+        ====================================================== */
+
+        function initializeContactForm() {
+
+            if (!DOM.contactForm) {
+                return;
+            }
+
+
+            DOM.contactForm.addEventListener(
+                "submit",
+                (event) => {
+
+                    event.preventDefault();
+
+
+                    const submitButton =
+                        DOM.contactForm.querySelector(
+                            ".form-submit"
+                        );
+
+
+                    const originalHTML =
+                        submitButton.innerHTML;
+
+
+                    submitButton.innerHTML =
+                        "Mensaje preparado ✓";
+
+
+                    submitButton.disabled =
+                        true;
+
+
+                    setTimeout(
+                        () => {
+
+                            submitButton.innerHTML =
+                                originalHTML;
+
+                            submitButton.disabled =
+                                false;
+
+                            DOM.contactForm.reset();
+
+                        },
+                        2500
+                    );
+
+                }
+            );
+
+        }
+
+
+        /* =====================================================
+           16. ASSISTANT
+        ====================================================== */
+
+        function initializeAssistant() {
+
+            if (!DOM.assistantButton) {
+                return;
+            }
+
+
+            DOM.assistantButton.addEventListener(
+                "click",
+                () => {
+
+                    document
+                        .getElementById("contacto")
+                        ?.scrollIntoView({
+                            behavior: "smooth"
+                        });
+
+                }
+            );
+
+        }
+
+
+        /* =====================================================
+           17. INITIALIZATION
+        ====================================================== */
+
+       function initializeWebsite() {
+
+    initializeMobileMenu();
+
+    initializeHeroAnimation();
+
+    initializeScrollAnimations();
+
+    initializeCardInteraction();
+
+    initializeNavigation();
+
+    try {
+
+        createThreeScene();
+
+        initializeThreeScroll();
+
+    } catch (error) {
+
+        console.warn(
+            "REBORNTECH: fondo 3D no disponible:",
+            error
+        );
+
+    }
+
+    initializeCinematicScroll();
+
+    initializeNavbarScroll();
+
+    initializeContactForm();
+
+    initializeAssistant();
+
+    ScrollTrigger.refresh();
+
+}
+
+
+        /* =====================================================
+           START
+        ====================================================== */
+
+        if (
+            document.readyState ===
+            "loading"
+        ) {
+
+            document.addEventListener(
+                "DOMContentLoaded",
+                initializeWebsite
+            );
+
+        } else {
+
+            initializeWebsite();
+
+        }
+
+    </script>
+
+</body>
+
+</html>
